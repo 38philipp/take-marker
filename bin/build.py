@@ -47,6 +47,15 @@ def artifact_seite(quelle, ziel):
     ziel.write_text(oeffentlich(KOPF + html + ZURUECK + "\n</body></html>\n"))
 
 
+def werkstatt_seite(quelle, ziel):
+    """Lötplan: Artifact-Datei ohne Kopf, Body beginnt bei <div class="wrap">."""
+    html = quelle.read_text()
+    html = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n', "", html)
+    html = html.replace('<div class="wrap">', '</head><body>\n<div class="wrap">', 1)
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(oeffentlich(KOPF + html + ZURUECK + "\n</body></html>\n"))
+
+
 def ganze_seite(quelle, ziel):
     html = quelle.read_text().replace("</body>", ZURUECK + "</body>", 1)
     ziel.parent.mkdir(parents=True, exist_ok=True)
@@ -67,6 +76,7 @@ def main():
     shutil.copy(PU / "platine/kicad/take-marker.kicad_pro", dl)
     ganze_seite(PU / "code/testsuite/testsuite.html", SITE / "testsuite/index.html")
     ganze_seite(PU / "code/auswertung/auswertung.html", SITE / "auswertung/index.html")
+    werkstatt_seite(PU / "loetplan-gen2.html", SITE / "loetplan/index.html")
     shutil.copytree(PU / "gehaeuse", SITE / "gehaeuse", ignore=shutil.ignore_patterns("*.py", "__pycache__"))
     ganze_seite(SITE / "gehaeuse/index.html", SITE / "gehaeuse/index.html")
     shutil.copy(ROOT / "start.html", SITE / "index.html")

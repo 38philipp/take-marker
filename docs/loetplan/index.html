@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Lötplan Gen 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Werkstattblatt: eine Spalte, jede Platte als Zeichnung mit Umschalter oben/unten, darunter Schritte und Verbindungsliste */
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --ink:#1A1E1C; --ink2:#5A635E; --rule:#D5DBD6;
+  --fr4:#DDE9E0; --fr4edge:#3D6A50; --pad:#B3995A; --hole:#F3F5F2;
+  --cut:#C8372E; --warnbg:#FAECEA;
+  --gnd:#2A2E2C; --pwr:#D0342C; --spi:#2B6BB0; --i2s:#B0740A; --io:#7444AC;
+  --part:#2A2E2C; --partfill:#FFFFFF;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111513; --surface:#181D1A; --ink:#E3E8E4; --ink2:#9AA49E; --rule:#2B322E;
+  --fr4:#1B2B22; --fr4edge:#5E9C78; --pad:#9E8650; --hole:#111513;
+  --cut:#F0645B; --warnbg:#2A1816;
+  --gnd:#D3D9D5; --pwr:#F0645B; --spi:#6FA6E6; --i2s:#E2A83C; --io:#AE8BE3;
+  --part:#D3D9D5; --partfill:#202722; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111513; --surface:#181D1A; --ink:#E3E8E4; --ink2:#9AA49E; --rule:#2B322E;
+  --fr4:#1B2B22; --fr4edge:#5E9C78; --pad:#9E8650; --hole:#111513;
+  --cut:#F0645B; --warnbg:#2A1816;
+  --gnd:#D3D9D5; --pwr:#F0645B; --spi:#6FA6E6; --i2s:#E2A83C; --io:#AE8BE3;
+  --part:#D3D9D5; --partfill:#202722; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:36px}
+h1{font-size:28px;font-weight:600;margin:0;letter-spacing:-.01em}
+h2{font-size:19px;font-weight:600;margin:0;display:flex;gap:10px;align-items:baseline;text-wrap:balance}
+h2 .n{font-family:var(--mono);font-size:13px;color:var(--ink2);font-weight:500}
+.head{display:grid;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.facts b{color:var(--ink);font-weight:500}
+.warn{background:var(--warnbg);border-left:3px solid var(--cut);padding:12px 14px;display:grid;gap:4px}
+.warn p{margin:0}
+section{display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{font:500 13px var(--sans);color:var(--ink2);background:none;border:0;padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--spi);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.fig{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:8px}
+.fig svg{display:block;width:100%;min-width:620px;height:auto}
+.fig.small svg{min-width:520px;max-width:720px;margin:0 auto}
+.answer{font-size:16px;margin:0}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule);counter-increment:s}
+ol.steps li:last-child{border-bottom:0}
+ol.steps input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--fr4edge)}
+ol.steps .t{min-width:0}
+ol.steps .t::before{content:counter(s) ". ";font-family:var(--mono);font-size:13px;color:var(--ink2)}
+ol.steps li.done .t{color:var(--ink2)}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--ink2);font-size:14px;list-style:none;display:inline-block}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-family:var(--mono)}
+details[open] summary::before{content:"− "}
+details p{margin:6px 0 0;color:var(--ink);font-size:14px}
+code,.c{font-family:var(--mono);font-size:.92em}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;color:var(--ink2);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-bottom:1px solid var(--rule)}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--fr4)}
+tbody tr.on td{background:var(--fr4)}
+tbody tr.on td:first-child{box-shadow:inset 3px 0 0 var(--cut)}
+td .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
+.cap{font-size:13px;color:var(--ink2);margin:0}
+
+/* SVG */
+svg text{font-family:var(--mono);fill:var(--ink)}
+.board{fill:var(--fr4);stroke:var(--fr4edge);stroke-width:.35}
+.off{fill:var(--bg);fill-opacity:.55;stroke:var(--ink2);stroke-width:.25;stroke-dasharray:.8 .6}
+.goldpad{fill:var(--pad)}
+.pad{fill:var(--pad)}
+.hole{fill:var(--hole)}
+.part{fill:var(--partfill);fill-opacity:.94;stroke:var(--part);stroke-width:.3}
+.ghost{fill:none;stroke:var(--ink2);stroke-width:.25;stroke-dasharray:.9 .6}
+.pin{fill:var(--pad);stroke:var(--part);stroke-width:.15}
+.leg{stroke:var(--part);stroke-width:.5;stroke-linecap:round;fill:none}
+.lbl{font-size:1.35px;paint-order:stroke;stroke:var(--fr4);stroke-width:.45px;stroke-linejoin:round}
+.lbl.onpart{stroke:var(--partfill)}
+.lbl.big{font-size:2.1px;font-family:var(--sans);font-weight:600}
+.lbl.mid{font-size:1.6px;font-family:var(--sans);font-weight:500}
+.lbl.dim{fill:var(--ink2)}
+.axis{font-size:1.25px;fill:var(--ink2)}
+.cutl{stroke:var(--cut);stroke-width:.45;stroke-dasharray:1.6 .9;fill:none}
+.cutn circle{fill:var(--cut)}
+.cutn text{fill:var(--bg);font-size:1.9px;font-weight:500;font-family:var(--sans)}
+.piece{fill-opacity:.0;stroke:none}
+.w{fill:none;stroke-width:.55;stroke-linecap:round}
+.w.under{stroke-width:.35;stroke-dasharray:.9 .7;opacity:.55}
+.w.bare{stroke-width:.7}
+.dot{stroke:none}
+.ring{fill:none;stroke-width:.45}
+.free{fill:none;stroke:var(--cut);stroke-width:.35}
+.halo{fill:none;stroke:var(--surface);stroke-width:1.6;stroke-linecap:round}
+.n-gnd{stroke:var(--gnd)} .f-gnd{fill:var(--gnd)}
+.n-pwr{stroke:var(--pwr)} .f-pwr{fill:var(--pwr)}
+.n-spi{stroke:var(--spi)} .f-spi{fill:var(--spi)}
+.n-i2s{stroke:var(--i2s)} .f-i2s{fill:var(--i2s)}
+.n-io{stroke:var(--io)} .f-io{fill:var(--io)}
+svg.focus [data-conn]{opacity:.18}
+svg.focus [data-conn].hl{opacity:1}
+svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
+@media (prefers-reduced-motion:no-preference){svg [data-conn]{transition:opacity .15s}}
+@media (max-width:520px){h1{font-size:24px}body{font-size:14.5px}}
+</style>
+
+</head><body>
+<div class="wrap">
+  <header class="head">
+    <h1>Lötplan Gen 2</h1>
+    <div class="facts">
+      <span>Hauptplatte <b>90 × 34 mm</b></span>
+      <span>Deckelleiste <b>gekürzt</b></span>
+      <span>Mikrofon <b>auf der Hauptplatte</b></span>
+      <span>Kabel zum Deckel <b>4</b></span>
+      <span>Stand <b>30.11.2026</b></span>
+    </div>
+  </header>
+
+  <div class="warn">
+    <p><b>5V am XIAO bleibt frei.</b> Das SD-Modul hängt nach dem Überbrücken nur noch an 3V3.</p>
+    <p><b>XIAO 2 steckt.</b> Präzisions-Leiste oben auf dem XIAO, die 2-mm-Stifte stecken in der Leiste auf der Hauptplatte. XIAO 1 wird für Gen 2 nicht gebraucht.</p>
+    <p><b>Unten ist gespiegelt.</b> Beim Löten auf der Unterseite die Ansicht auf „Unten“ stellen.</p>
+  </div>
+
+  <!-- 1 Alles -->
+  <section id="alles">
+    <h2><span class="n">1</span>Alles auf einen Blick</h2>
+    <div class="bar"><span></span>
+      <div class="legend">
+        <span><i style="background:var(--gnd)"></i>Masse</span>
+        <span><i style="background:var(--io)"></i>Knöpfe, LED</span>
+      </div>
+    </div>
+    <div class="fig"><svg id="svgAll" role="img" aria-label="Hauptplatte und Deckelleiste mit den vier Kabeln dazwischen"></svg></div>
+    <p class="cap">Wie aufgeklappt: Hauptplatte oben, Deckelleiste darunter. Jede Linie ist ein Kabel. Das Mikrofon steckt rechts auf der Hauptplatte, seine Drähte laufen unten auf der Hauptplatte (Abschnitt 3). Antippen einer Zeile oder Linie zeigt nur dieses Kabel.</p>
+    <div class="tbl"><table data-board="lid">
+      <thead><tr><th>Kabel</th><th>Hauptplatte</th><th>Ziel</th><th>an</th></tr></thead>
+      <tbody id="tbLid"></tbody>
+    </table></div>
+  </section>
+
+  <!-- 2 Zuschneiden -->
+  <section id="schneiden">
+    <h2><span class="n">2</span>Zuschneiden</h2>
+    <p class="answer">Sägen oder ritzen und brechen. Schleifen nur zum Glätten der Kante: 7 bis 9 mm Glasfaserplatte schleift man nicht weg.</p>
+    <div class="fig small"><svg id="svgCut" role="img" aria-label="Schnittplan Lochraster 9 × 7 cm"></svg></div>
+    <ol class="steps" data-key="cut">
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Linien mit Filzstift durch die Lochmitten ziehen. Die Buchstaben am Rand gelten jetzt noch, nach dem Schneiden sind sie weg.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Schnitt 1: senkrecht durch Spalte <b>A</b>. Weg sind die goldenen Randflächen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Schnitt 2: waagrecht durch Reihe <b>M</b>. Oben liegt jetzt die Hauptplatte.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Schnitt 3: Hauptplatte senkrecht durch Spalte <b>D nach dem Z</b> (die zweite D). Hauptplatte fertig, 74 × 34 mm.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Schnitt 4: Rest waagrecht durch Reihe <b>T</b>.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Schnitt 5: Streifen senkrecht. Deckelleiste fertig. Sie ist kürzer geworden als geplant, das Mikrofon kommt darum auf die Hauptplatte.
+        <details><summary>So schneiden</summary>
+          <p>Ritzen: Cutter am Stahllineal, pro Seite 6 bis 10 Mal durch die Lochmitten, dann über die Tischkante brechen. Die Lochreihe wirkt wie eine Perforation.</p>
+          <p>Sägen: Platte im Schraubstock zwischen zwei Kartonstücken, Laub- oder Metallsäge knapp neben der Linie.</p>
+        </details></div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Kanten mit Feile oder Schleifpapier glätten. Staub feucht abwischen, nicht wegblasen, es ist Glasfaser.</div></li>
+    </ol>
+    <p class="cap">Zuerst schneiden, dann löten. Brechen biegt die Platte und würde fertige Lötstellen reissen.</p>
+    <p class="cap"><b>Gebaut wurde anders (Foto 30.11.):</b> Die Hauptplatte ist ganz geblieben, 90 mm mit beiden Goldrändern, Spalte A bis E nach dem Z. Die Deckelleiste ist kürzer und hat links einen Goldrand. Der Schnittplan zeigt den ursprünglichen Plan.</p>
+  </section>
+
+  <!-- 3 Hauptplatte -->
+  <section id="haupt">
+    <h2><span class="n">3</span>Hauptplatte</h2>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Ansicht Hauptplatte">
+        <button type="button" data-board="main" data-side="top" aria-pressed="true">Oben</button>
+        <button type="button" data-board="main" data-side="bottom" aria-pressed="false">Unten (gespiegelt)</button>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--gnd)"></i>Masse</span>
+        <span><i style="background:var(--pwr)"></i>3V3</span>
+        <span><i style="background:var(--spi)"></i>SD-Karte</span>
+        <span><i style="background:var(--i2s)"></i>Mikrofon</span>
+        <span><i style="background:var(--io)"></i>Knöpfe, LED</span>
+      </div>
+    </div>
+    <div class="fig"><svg id="svgMain" role="img" aria-label="Hauptplatte mit XIAO und SD-Modul"></svg></div>
+    <p class="cap">Spalte = Buchstabe oben auf der Platte, nach dem Z mit ′ (A′ bis E′). Reihe = gezählt von oben, 1 ist die erste Lochreihe (aufgedruckt A). Antippen einer Zeile unten zeigt den Draht.</p>
+    <ol class="steps" data-key="main">
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>SD-Modul vorbereiten:</b> Regler überbrücken, dann an Gen 1 mit 3V3 statt 5V testen (Test-Suite, Karte muss antworten).
+        <details><summary>Regler überbrücken</summary>
+          <p>Der Regler ist das dreibeinige Teil mit der grossen Lasche, Aufdruck 1117. Mit dem Durchgangsprüfer suchen, welches äussere Bein am Pin VCC hängt. Dieses Bein mit einem Stück Draht oder Zinn mit der grossen Lasche verbinden.</p>
+          <p>Danach Klebeband „nur 3V3“ aufs Modul. An 5V bekäme die Karte 5 V, und MISO käme mit 5 V zurück ans XIAO.</p>
+        </details></div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>XIAO 2 steckbar</b> (erledigt 26.11.): Präzisions-Leiste oben auf XIAO 2 gelötet, ihre Stifte schauen unten ca. 2 mm raus. Diese stecken in einer zweiten Präzisions-Leiste auf der Hauptplatte, Spalte B bis H, Reihe 3 und 9.
+        <details><summary>Akku-Drähte nicht vergessen</summary>
+          <p>Der Akku kommt später an BAT+ und BAT− unten am XIAO. Steckt das XIAO, kommt man an die Pads nicht mehr hin: XIAO abziehen, zwei Drähte (rot, schwarz, ca. 10 cm) anlöten, seitlich herausführen. Minus liegt laut Seeed näher am USB-C.</p>
+        </details></div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Lage prüfen:</b> USB-C zeigt nach links über den Rand, die kleine runde Antennenbuchse liegt unten rechts. Genau wie auf dem Steckbrett von Gen 1.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>SD-Modul</b> (erledigt 30.11.): Isolierband unter das Modul kleben, die Platte hat oben auch Kupfer. Alle 6 Winkelstifte zusammen nach unten biegen, so dass sie in Spalte K, Reihe 4 bis 9 gehen, GND oben. Modul liegt flach, Kartenschlitz nach rechts. Löten.
+        <details><summary>Biegen</summary>
+          <p>Modul hinlegen, die Stifte zeigen waagrecht Richtung XIAO. Mit der Flachzange alle sechs auf einmal möglichst nah am schwarzen Plastik nach unten biegen. Reichen sie nicht ganz durch: Die Platte ist beidseitig, dann oben auf dem Pad löten.</p>
+          <p>Das hintere Ende mit einem Tropfen Heisskleber fixieren, damit beim Karte-Rausdrücken nichts an den Stiften zieht.</p>
+        </details></div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Mikrofon</b> (entschieden 30.11.): zwei 3er-Buchsen aus der normalen Buchsenleiste in Spalte C′ bis E′ (′ = nach dem Z), Reihe 5 und 8 (aufgedruckt E und H). GND, VDD, SD in Reihe 5, GND links. Mikrofon zum Ausrichten einstecken, dann löten. Spalte A′ und B′ bleiben frei, dort kommt die SD-Karte raus.
+        <details><summary>Abtrennen und Kartenwechsel</summary>
+          <p>Mit dem Seitenschneider mitten durch den 4. Platz schneiden, der geht dabei verloren. Fürs Gehäuse von Gen 3 braucht es später nochmals zwei 3er, die Leiste reicht für alle.</p>
+          <p>Zum Kartenwechsel das Mikrofon abziehen, dann kommt man an die Karte.</p>
+        </details></div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Unterseite, 6 Drähte</b> vom SD-Modul zum XIAO und <b>5 Drähte plus eine Brücke</b> vom Mikrofon, siehe Liste. Die Mikro-Drähte sind lang, isolierten Draht nehmen und flach unter dem SD-Modul durchführen. Isolierter Draht aus der Box, Enden 3 mm abisoliert, direkt an die Stifte.
+        <details><summary>So kommt ein Draht an einen Stift</summary>
+          <p>Das Lochraster hat keine Leiterbahnen. Jedes Loch ist ein eigenes Lötauge, oben und unten durchverbunden, aber mit keinem Nachbarloch. Jede Verbindung machst du selbst, mit Draht oder Zinn. Test: Durchgangsprüfer an zwei Nachbarlöcher, darf nicht piepen.</p>
+          <p>1. Stift im Loch verlöten, der Stummel ragt unten 2 bis 3 mm raus. 2. Drahtende abisolieren und verzinnen (kurz Zinn drauf, dann ist es steif). 3. Draht seitlich an den Stummel legen, nicht wickeln. 4. Lötspitze so ansetzen, dass sie Stift und Draht gleichzeitig berührt, Zinn an die Stelle führen, nicht auf die Spitze. 2 bis 3 Sekunden, dann Spitze weg und den Draht still halten, bis das Zinn fest ist.</p>
+          <p>Hält er nicht: Draht ins Nachbarloch stecken, dort verlöten und die zwei Lötaugen mit Zinn verbinden. Danach immer leicht am Draht ziehen.</p>
+        </details></div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Deckeldrähte:</b> 4 Litzen, ca. 10 cm, aus Dupont-Kabeln geschnitten (die steifen aus der Box brechen, wenn der Deckel aufgeht). Von oben einstecken: D0, D1, D4 in Reihe 11 (Spalte B, C, F), GND in Reihe 1 (Spalte C). Unten das blanke Ende zwei Löcher weiter zum XIAO-Pin biegen und zusammen löten. Am freien Ende mit Klebeband beschriften. Wohin jedes geht: Abschnitt 1.</div></li>
+    </ol>
+    <div class="tbl"><table data-board="main">
+      <thead><tr><th>Signal</th><th>von</th><th>nach</th><th>Seite</th></tr></thead>
+      <tbody id="tbMain"></tbody>
+    </table></div>
+  </section>
+
+  <!-- 4 Deckelleiste -->
+  <section id="leiste">
+    <h2><span class="n">4</span>Deckelleiste</h2>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Ansicht Deckelleiste">
+        <button type="button" data-board="strip" data-side="top" aria-pressed="true">Oben</button>
+        <button type="button" data-board="strip" data-side="bottom" aria-pressed="false">Unten (gespiegelt)</button>
+      </div>
+    </div>
+    <div class="fig small"><svg id="svgStrip" role="img" aria-label="Deckelleiste mit Tastern und LED"></svg></div>
+    <p class="cap">Gezeichnet wie gebaut, nach dem Foto vom 30.11.: Goldrand links, Spalten ab dem Goldrand gezählt, Reihen mit den aufgedruckten Buchstaben M bis H. Geschrieben Spalte/Reihe.</p>
+    <ol class="steps" data-key="strip">
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Taster, LED, Widerstand</b> (erledigt): Taster 1 (Marke) in 3/L, 5/L, 3/I, 5/I. Taster 2 (Notiz) in 10/L, 12/L, 10/I, 12/I. LED dazwischen, Widerstand in Reihe H von 4/H bis 8/H.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Unterseite:</b> Widerstand rechts (8/H) an das lange Bein der LED. Ein isolierter Masse-Draht von 5/I nach 12/I, das kurze Bein der LED mit an diesen Draht.
+        <details><summary>Warum diese Taster-Beine</summary>
+          <p>Ein 6-mm-Taster hat vier Beine, je zwei sind innen verbunden. Die zwei Beine übers Kreuz gehören sicher nicht zusammen: Signal oben links (3/L), Masse unten rechts (5/I). Beim zweiten Taster gleich: 10/L und 12/I.</p>
+        </details></div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Kabel</b> unten anlöten: D0 an 3/L, D1 an 10/L, D4 an 4/H, GND an 5/I. Danach Heisskleber über die Stellen.</div></li>
+    </ol>
+    <div class="tbl"><table data-board="strip">
+      <thead><tr><th>Brücke</th><th>von</th><th>nach</th><th>Seite</th></tr></thead>
+      <tbody id="tbStrip"></tbody>
+    </table></div>
+  </section>
+
+  <!-- 5 Prüfen -->
+  <section id="pruefen">
+    <h2><span class="n">5</span>Prüfen, bevor Strom drauf kommt</h2>
+    <ol class="steps" data-key="check">
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Multimeter auf Durchgang, XIAO noch draussen. <b>3V3 gegen GND</b> (Hauptplatte D/3 und C/3): darf <b>nicht</b> piepen. Piept es, ist irgendwo ein Kurzschluss, zuerst den suchen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>5V</b> (B/3) gegen alle anderen Pins: nirgends Durchgang.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Jede Zeile aller Listen durchpiepsen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Unter der Lupenlampe: keine Zinnbrücke zwischen Nachbarlöchern, vor allem an der XIAO-Leiste und bei 9/1 neben 10/2.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">XIAO einstecken, USB-C an den Mac, Test-Suite: Karte, Mikrofon, beide Knöpfe, LED.</div></li>
+    </ol>
+  </section>
+
+  <!-- 6 Später -->
+  <section id="spaeter">
+    <h2><span class="n">6</span>Später: Akku, Schalter, Gehäuse</h2>
+    <ol class="steps" data-key="later">
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Strom messen. Der bestellte Akku hat 1000 mAh, bei unter ca. 105 mA reicht er für 8 Stunden.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Akku und Schalter kommen an BAT+ und BAT− unten am XIAO, nicht an 5V. Zuerst muss das LCSC-Paket da sein (Schalter), dann der Akku. Vorher mit dem Multimeter prüfen, welches Akkukabel Plus ist.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Gehäuse aus Acryl: Entwurf mit Schnittdateien auf <a href="https://38philipp.github.io/take-marker/gehaeuse/" target="_blank" rel="noopener">der Projektseite</a>. Vor dem Lasern die Höhen messen, die dort stehen.</div></li>
+    </ol>
+  </section>
+</div>
+
+<script>
+(function(){
+const P=2.54, NS='http://www.w3.org/2000/svg';
+const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const colName=c=>c<=26?LET[c-1]:LET[c-27]+'′';
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+const NETNAME={gnd:'Masse',pwr:'3V3',spi:'SD-Karte',i2s:'Mikrofon',io:'Knopf/LED'};
+
+/* ---------- Daten ---------- */
+// Hauptplatte: Spalte c (A=1 … wie aufgedruckt), Reihe r gezählt von oben
+const MAIN={W:90,H:33.73,N:31,x:c=>6.9+(c-1)*P,y:r=>3.25+(r-1)*P};
+const XIAO_TOP=['5V','GND','3V3','D10','D9','D8','D7'];   // Reihe 3, Spalte B..H
+const XIAO_BOT=['D0','D1','D2','D3','D4','D5','D6'];      // Reihe 9, Spalte B..H
+const SD_PINS=['GND','VCC','MISO','MOSI','SCK','CS'];     // Spalte K, Reihe 4..9
+const MW=[
+ {id:'m1',net:'gnd',a:[11,4],b:[3,3],sig:'GND',from:'SD GND',to:'XIAO GND'},
+ {id:'m2',net:'pwr',a:[11,5],b:[4,3],sig:'3V3',from:'SD VCC',to:'XIAO 3V3'},
+ {id:'m3',net:'spi',a:[11,6],b:[6,3],sig:'MISO',from:'SD MISO',to:'XIAO D9'},
+ {id:'m4',net:'spi',a:[11,7],b:[5,3],sig:'MOSI',from:'SD MOSI',to:'XIAO D10'},
+ {id:'m5',net:'spi',a:[11,8],b:[7,3],sig:'SCK',from:'SD SCK',to:'XIAO D8'},
+ {id:'m6',net:'spi',a:[11,9],b:[8,3],sig:'CS',from:'SD CS',to:'XIAO D7'},
+ {id:'m7',net:'gnd',a:[29,5],b:[11,4],sig:'GND',from:'Mikrofon GND',to:'SD GND'},
+ {id:'m8',net:'pwr',a:[30,5],b:[11,5],sig:'3V3',from:'Mikrofon VDD',to:'SD VCC'},
+ {id:'m9',net:'i2s',a:[31,5],b:[5,9],sig:'D3',from:'Mikrofon SD',to:'XIAO D3'},
+ {id:'m10',net:'i2s',a:[30,8],b:[8,9],sig:'D6',from:'Mikrofon WS',to:'XIAO D6'},
+ {id:'m11',net:'i2s',a:[31,8],b:[7,9],sig:'D5',from:'Mikrofon SCK',to:'XIAO D5'},
+ {id:'m12',net:'gnd',a:[29,8],b:[29,5],sig:'GND',from:'Mikrofon L/R',to:'Mikrofon GND',bare:true},
+];
+// Deckeldrähte: m = Loch Hauptplatte, x = XIAO-Pin (unten umbiegen), s = Punkt Leiste (Spalte, Reihe)
+const LID=[
+ {id:'k1',sig:'D0',net:'io',m:[2,11],x:[2,9],t:'s',s:[3,2],to:'Taster 1, Marke',lo:[0,-1.7,'middle']},
+ {id:'k2',sig:'D1',net:'io',m:[3,11],x:[3,9],t:'s',s:[10,2],to:'Taster 2, Notiz',lo:[-1.4,0.45,'end']},
+ {id:'k4',sig:'D4',net:'io',m:[6,11],x:[6,9],t:'s',s:[4,6],to:'Widerstand',lo:[-1.6,0.45,'end']},
+ {id:'k8',sig:'GND',net:'gnd',m:[3,1],x:[3,3],t:'s',s:[5,5],to:'Masse-Draht',lo:[0,2.9,'middle']},
+];
+// Deckelleiste (gekürzt): Spalte j 1..13 gezeichnet, Reihe i 1..6
+const STRIP={N:12,W:3.9+13*P,H:17.78,x:j=>3.9+j*P,y:i=>i*P,row:i=>'MLKJIH'[i-1]};
+const SW=[
+ {id:'s1',net:'io',a:[8,6],led:true,from:'Widerstand rechts',to:'LED Plus (langes Bein)'},
+ {id:'s2',net:'gnd',a:[5,5],b:[12,5],from:'Masse-Draht, isoliert',to:'Taster 1 und Taster 2'},
+ {id:'s3',net:'gnd',a:[12,5],led:true,from:'Masse-Draht',to:'LED Minus (kurzes Bein)'},
+];
+const MIC_TOP=['GND','VDD','SD'], MIC_BOT=['L/R','WS','SCK'];
+const mp=([c,r])=>colName(c)+'/'+r;
+const sp=([j,i])=>j+'/'+i;
+const spS=([j,i])=>j+'/'+STRIP.row(i);
+
+/* ---------- Zeichenhilfe mit Spiegelung ---------- */
+function mk(svg,W,mirror){
+  const X=x=>mirror?W-x:x;
+  const AN=a=>!mirror?a:(a==='start'?'end':a==='end'?'start':a);
+  return {
+    X,AN,
+    rect(x,y,w,h,a={}){return el('rect',Object.assign({x:mirror?W-x-w:x,y,width:w,height:h},a));},
+    circ(x,y,r,a={}){return el('circle',Object.assign({cx:X(x),cy:y,r},a));},
+    line(x1,y1,x2,y2,a={}){return el('line',Object.assign({x1:X(x1),y1,x2:X(x2),y2},a));},
+    text(x,y,s,a={},anchor='middle'){return el('text',Object.assign({x:X(x),y,'text-anchor':AN(anchor)},a),s);},
+    path(d,a={}){return el('path',Object.assign({d},a));}
+  };
+}
+function holes(g,d,cols,rows,fx,fy){
+  for(const c of cols)for(const r of rows){g.append(d.circ(fx(c),fy(r),.85,{class:'pad'}));g.append(d.circ(fx(c),fy(r),.42,{class:'hole'}));}
+}
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+function gold(g,d,fy){for(let r=1;r<=12;r++){g.append(d.rect(1.1,fy(r)-.75,3.1,1.5,{class:'goldpad',rx:.6}));g.append(d.rect(85.8,fy(r)-.75,3.1,1.5,{class:'goldpad',rx:.6}));}}
+
+/* ---------- 1 Schnittplan ---------- */
+function drawCut(){
+  const svg=document.getElementById('svgCut'); svg.innerHTML='';
+  svg.setAttribute('viewBox','-5 -5 100 80');
+  const d=mk(svg,90,false), g=el('g',{});
+  const cx=c=>6.9+(c-1)*P, cy=r=>3.25+(r-1)*P;
+  g.append(d.rect(0,0,90,70,{class:'board',rx:.8}));
+  for(let r=1;r<=26;r++){g.append(d.rect(1.1,cy(r)-.75,3.1,1.5,{class:'goldpad',rx:.6}));g.append(d.rect(85.8,cy(r)-.75,3.1,1.5,{class:'goldpad',rx:.6}));}
+  holes(g,d,range(1,31),range(1,26),cx,cy);
+  // Beschriftung wie aufgedruckt
+  for(let c=1;c<=31;c++)g.append(d.text(cx(c),1.55,colName(c),{class:'axis'}));
+  for(let r=1;r<=26;r++)g.append(d.text(5.35,cy(r)+.45,LET[r-1],{class:'axis'}));
+  // Stücke
+  const xA=cx(1), yM=cy(13), xD2=cx(30), yT=cy(20), xS=cx(19);
+  g.append(d.rect(0,0,xA,70,{class:'off'}));
+  g.append(d.rect(xD2,0,90-xD2,yM,{class:'off'}));
+  g.append(d.rect(xS,yM,90-xS,yT-yM,{class:'off'}));
+  g.append(d.rect(xA,yT,90-xA,70-yT,{class:'off'}));
+  const tag=(x,y,t1,t2)=>{g.append(d.text(x,y,t1,{class:'lbl big'}));g.append(d.text(x,y+2.6,t2,{class:'lbl mid dim'}));};
+  tag((xA+xD2)/2,yM/2-.6,'Hauptplatte','74 × 34 mm');
+  tag((xA+xS)/2,(yM+yT)/2-.6,'Deckelleiste','gekürzt');
+  tag((xA+90)/2,(yT+70)/2-.6,'Rest','für später');
+  // Schnitte
+  const cuts=[[xA,0,xA,70,1,xA,-2.6],[xA,yM,90,yM,2,92.6,yM],[xD2,0,xD2,yM,3,xD2,-2.6],[xA,yT,90,yT,4,92.6,yT],[xS,yM,xS,yT,5,xS,yM+ (yT-yM)/2]];
+  for(const [x1,y1,x2,y2,n,lx,ly] of cuts){
+    g.append(d.line(x1,y1,x2,y2,{class:'cutl'}));
+    const cg=el('g',{class:'cutn'});cg.append(d.circ(lx,ly,1.7));cg.append(d.text(lx,ly+.68,String(n)));g.append(cg);
+  }
+  svg.append(g);
+}
+
+/* ---------- 2 Hauptplatte ---------- */
+function drawMain(mirror){
+  const svg=document.getElementById('svgMain'); svg.innerHTML=''; svg.classList.remove('focus');
+  const W=MAIN.W,H=MAIN.H,fx=MAIN.x,fy=MAIN.y;
+  svg.setAttribute('viewBox','-7 -9 104 52');
+  const d=mk(svg,W,mirror), g=el('g',{});
+  const pc=mirror?'ghost':'part';
+  g.append(d.rect(0,0,W,H,{class:'board',rx:.5}));
+  gold(g,d,fy);
+  holes(g,d,range(1,MAIN.N),range(1,12),fx,fy);
+  for(let c=1;c<=MAIN.N;c++)g.append(d.text(fx(c),1.45,colName(c),{class:'axis'}));
+  for(let r=1;r<=12;r++)g.append(d.text(mirror?W+2.4:-2.4,fy(r)+.45,String(r),{class:'axis'}));
+  g.append(d.text(W/2,-7.2,mirror?'Unterseite, gespiegelt':'Oberseite',{class:'lbl mid dim',style:'stroke:none'}));
+
+  // XIAO
+  const xc=fx(5), yc=fy(6);
+  g.append(d.rect(xc-11.76,yc-3.6,7.2,7.2,{class:pc,rx:.6}));        // USB-C
+  g.append(d.rect(xc-10.5,yc-8.9,21,17.8,{class:pc,rx:1.4}));
+  g.append(d.circ(fx(8)-.6,fy(9)-3.6,.95,{class:pc}));                 // Antenne
+  if(!mirror){g.append(d.text(xc-8.26,yc+.5,'USB-C',{class:'lbl onpart',style:'font-size:1.1px'}));}
+  g.append(d.text(xc+1.6,yc-.2,'XIAO 2',{class:'lbl big onpart'}));
+  g.append(d.text(xc+1.6,yc+2.2,'USB-C links',{class:'lbl onpart dim',style:'font-size:1.15px'}));
+  XIAO_TOP.forEach((n,i)=>{const c=2+i;g.append(d.rect(fx(c)-.7,fy(3)-.7,1.4,1.4,{class:'pin'}));g.append(d.text(fx(c),fy(3)+2.3,n,{class:'lbl onpart',style:'font-size:1.1px'}));});
+  XIAO_BOT.forEach((n,i)=>{const c=2+i;g.append(d.rect(fx(c)-.7,fy(9)-.7,1.4,1.4,{class:'pin'}));g.append(d.text(fx(c),fy(9)-1.4,n,{class:'lbl onpart',style:'font-size:1.1px'}));});
+  g.append(d.circ(fx(2),fy(3),1.35,{class:'free'}));                    // 5V frei
+  g.append(d.text(fx(2),fy(2)-.1,'frei',{class:'lbl',style:'font-size:1.05px;fill:var(--cut)'}));
+
+  // SD-Modul
+  const sx0=fx(11)+2.5,sx1=sx0+42,sy0=fy(6.5)-12,sy1=fy(6.5)+12;
+  g.append(d.rect(sx0,sy0,sx1-sx0,sy1-sy0,{class:pc,rx:1}));
+  g.append(d.rect(sx0,fy(4)-1.3,2.5,fy(9)-fy(4)+2.6,{class:pc}));      // Stiftleiste
+  g.append(d.rect(sx0+22.6,sy0+2.6,18,sy1-sy0-5.2,{class:pc,rx:.4}));   // Kartenhalter
+  g.append(d.rect(sx0+9.1,sy0+1.2,5.6,4.6,{class:pc,rx:.3}));           // 1117
+  SD_PINS.forEach((n,i)=>{const r=4+i;g.append(d.line(fx(11),fy(r),sx0+1.25,fy(r),{class:'leg'}));g.append(d.rect(fx(11)-.6,fy(r)-.6,1.2,1.2,{class:'pin'}));g.append(d.text(sx0+3.3,fy(r)+.45,n,{class:'lbl onpart',style:'font-size:1.15px'},'start'));});
+  g.append(d.text(sx0+11.9,sy0+4.0,'1117',{class:'lbl onpart',style:'font-size:1.05px'}));
+  g.append(d.text(sx0+11.9,sy0+7.3,'überbrücken',{class:'lbl onpart dim',style:'font-size:1.0px'}));
+  g.append(d.text(sx0+31.6,fy(6.5)-.3,'Karte',{class:'lbl mid onpart'}));
+  g.append(d.text(sx0+31.6,fy(6.5)+2.1,mirror?'← raus':'raus →',{class:'lbl onpart dim',style:'font-size:1.15px'}));
+  g.append(d.text(sx0+20.1,sy1-1.2,'SD-Modul, liegt flach',{class:'lbl onpart dim',style:'font-size:1.15px'}));
+
+  // Mikrofon auf zwei 3er-Buchsen, rechts
+  [5,8].forEach(r=>g.append(d.rect(fx(29)-1.27,fy(r)-1.27,3*P,2.54,{class:pc,rx:.3})));
+  MIC_TOP.forEach((n,k)=>{const c=29+k;g.append(d.rect(fx(c)-.55,fy(5)-.55,1.1,1.1,{class:'pin'}));g.append(d.text(fx(c),fy(5)-1.7,n,{class:'lbl',style:'font-size:.95px'}));});
+  MIC_BOT.forEach((n,k)=>{const c=29+k;g.append(d.rect(fx(c)-.55,fy(8)-.55,1.1,1.1,{class:'pin'}));g.append(d.text(fx(c),fy(8)+2.3,n,{class:'lbl',style:'font-size:.95px'}));});
+  g.append(d.circ(fx(30),fy(6.5),7.6,{class:'ghost'}));
+  g.append(d.text(fx(30),fy(6.5)+.45,'Mikrofon',{class:'lbl dim',style:'font-size:1.1px'}));
+
+  // Drähte SD → XIAO (Unterseite)
+  for(const w of MW){
+    const ax=d.X(fx(w.a[0])),ay=fy(w.a[1]),bx=d.X(fx(w.b[0])),by=fy(w.b[1]);
+    const dx=bx-ax;
+    const p=d.path(w.bare?`M${ax} ${ay} L${bx} ${by}`:`M${ax} ${ay} C${ax+dx*.5} ${ay} ${bx} ${by+(ay-by)*.65} ${bx} ${by}`,{class:`w${w.bare?' bare':''} n-${w.net}${mirror?'':' under'}`,'data-conn':w.id});
+    g.append(p);
+    if(mirror){g.append(el('circle',{cx:ax,cy:ay,r:.55,class:`dot f-${w.net}`,'data-conn':w.id}));g.append(el('circle',{cx:bx,cy:by,r:.55,class:`dot f-${w.net}`,'data-conn':w.id}));}
+  }
+  // Deckeldrähte: Loch + Stummel nach aussen, unten umgebogen zum Pin
+  for(const k of LID){
+    const [c,r]=k.m, x=fx(c), y=fy(r), up=r<6;
+    const ye=up?-4.6:H+4.6;
+    const grp=el('g',{'data-conn':k.id});
+    grp.append(d.line(x,y,x,ye,{class:`w n-${k.net}${mirror?' under':''}`}));
+    grp.append(d.circ(x,y,1.2,{class:`ring n-${k.net}`}));
+    grp.append(d.text(x,up?ye-.7:ye+1.8,k.sig,{class:'lbl',style:'font-size:1.25px;stroke:var(--surface)'}));
+    grp.append(d.line(x,y,fx(k.x[0]),fy(k.x[1]),{class:`w bare n-${k.net}${mirror?'':' under'}`}));
+    if(mirror)grp.append(d.circ(fx(k.x[0]),fy(k.x[1]),.55,{class:`dot f-${k.net}`}));
+    g.append(grp);
+  }
+  g.append(d.text(fx(5),-7.2+(mirror?0:0),'',{}));
+  g.append(d.text(mirror?W-1:1,H+8.6,'zur Deckelleiste ↓',{class:'lbl dim',style:'font-size:1.15px;stroke:none'},'start'));
+  svg.append(g);
+}
+
+/* ---------- 3 Deckelleiste ---------- */
+function drawStrip(mirror){
+  const svg=document.getElementById('svgStrip'); svg.innerHTML=''; svg.classList.remove('focus');
+  const W=STRIP.W,H=STRIP.H,fx=STRIP.x,fy=STRIP.y;
+  svg.setAttribute('viewBox','-5 -6.5 46 29');
+  const d=mk(svg,W,mirror), g=el('g',{});
+  const pc=mirror?'ghost':'part';
+  g.append(d.rect(0,0,W,H,{class:'board',rx:.4}));
+  for(let i=1;i<=6;i++)g.append(d.rect(.5,fy(i)-.75,2.8,1.5,{class:'goldpad',rx:.6}));
+  holes(g,d,range(1,STRIP.N),range(1,6),fx,fy);
+  for(let j=1;j<=STRIP.N;j++)g.append(d.text(fx(j),-1.1,String(j),{class:'axis'}));
+  for(let i=1;i<=6;i++)g.append(d.text(mirror?W+2.2:-2.2,fy(i)+.45,STRIP.row(i),{class:'axis'}));
+  g.append(d.text(W/2,-4.4,mirror?'Unterseite, gespiegelt':'Oberseite, wie gebaut (Foto 30.11.)',{class:'lbl mid dim',style:'stroke:none'}));
+  // Taster
+  [[4,'1','Marke'],[11,'2','Notiz']].forEach(([j,n,t])=>{
+    const x=fx(j),y=fy(3.5);
+    [[j-1,2],[j+1,2],[j-1,5],[j+1,5]].forEach(([a,b])=>g.append(d.rect(fx(a)-.55,fy(b)-.55,1.1,1.1,{class:'pin'})));
+    g.append(d.rect(x-3,y-3,6,6,{class:pc,rx:.4}));
+    g.append(d.circ(x,y,1.8,{class:pc}));
+    g.append(d.text(x,y+.6,n,{class:'lbl mid onpart'}));
+    g.append(d.text(x,H+2.4,t,{class:'lbl dim',style:'font-size:1.15px;stroke:var(--surface)'}));
+  });
+  // LED, Widerstand
+  const lx=fx(8),ly=fy(3.5);
+  g.append(d.circ(lx,ly,2.5,{class:pc}));
+  g.append(d.text(lx,H+2.4,'LED',{class:'lbl dim',style:'font-size:1.15px;stroke:var(--surface)'}));
+  g.append(d.line(fx(4),fy(6),fx(8),fy(6),{class:'leg'}));
+  g.append(d.rect(fx(6)-3.1,fy(6)-1.1,6.2,2.2,{class:pc,rx:1}));
+  g.append(d.text(fx(6),fy(6)+.4,'330 Ω',{class:'lbl onpart',style:'font-size:1.05px'}));
+  // Brücken unten
+  for(const w of SW){
+    const x1=fx(w.a[0]),y1=fy(w.a[1]);
+    const x2=w.led?lx:fx(w.b[0]), y2=w.led?ly+(w.net==='gnd'?1.2:-1.2):fy(w.b[1]);
+    const dp=w.led?`M${d.X(x1)} ${y1} Q${d.X((x1+x2)/2)} ${(y1+y2)/2+3} ${d.X(x2)} ${y2}`:`M${d.X(x1)} ${y1} C${d.X(x1)} ${y1+3.2} ${d.X(x2)} ${y2+3.2} ${d.X(x2)} ${y2}`;
+    g.append(d.path(dp,{class:`w n-${w.net}${mirror?'':' under'}`,'data-conn':w.id}));
+  }
+  // Anschlusspunkte Kabel
+  for(const k of LID){
+    const x=fx(k.s[0]),y=fy(k.s[1]);
+    const grp=el('g',{'data-conn':k.id});
+    grp.append(d.circ(x,y,1.15,{class:`ring n-${k.net}`,style:mirror?'':'stroke-dasharray:.6 .4'}));
+    if(mirror)grp.append(d.circ(x,y,.5,{class:`dot f-${k.net}`}));
+    const [ox,oy,an]=k.lo;
+    grp.append(d.text(x+(mirror?-ox:ox),y+oy,k.sig,{class:'lbl',style:'font-size:1.2px'},an));
+    g.append(grp);
+  }
+  svg.append(g);
+}
+
+/* ---------- 1 Alles auf einen Blick ---------- */
+function drawAll(){
+  const svg=document.getElementById('svgAll'); svg.innerHTML=''; svg.classList.remove('focus');
+  const g=el('g',{}), d=mk(svg,0,false);
+  const MH=MAIN.H, fx=MAIN.x, fy=MAIN.y;
+  const SY=MH+20, SX=10;
+  const sx=j=>SX+STRIP.x(j), sy=i=>SY+STRIP.y(i);
+  svg.setAttribute('viewBox',`-7 -8 ${MAIN.W+14} ${SY+STRIP.H+12}`);
+  const sub=(x,y,t)=>g.append(d.text(x,y,t,{class:'lbl mid',style:'stroke:var(--surface);stroke-width:.9px'},'start'));
+  // Hauptplatte
+  g.append(d.rect(0,0,MAIN.W,MH,{class:'board',rx:.5}));
+  gold(g,d,fy);
+  holes(g,d,range(1,MAIN.N),range(1,12),fx,fy);
+  for(let c=1;c<=MAIN.N;c++)g.append(d.text(fx(c),1.45,colName(c),{class:'axis'}));
+  for(let r=1;r<=12;r++)g.append(d.text(-2.4,fy(r)+.45,String(r),{class:'axis'}));
+  const xc=fx(5), yc=fy(6);
+  g.append(d.rect(xc-11.76,yc-3.6,7.2,7.2,{class:'part',rx:.6}));
+  g.append(d.rect(xc-10.5,yc-8.9,21,17.8,{class:'part',rx:1.4}));
+  g.append(d.text(xc+1.6,yc+.6,'XIAO 2',{class:'lbl big onpart'}));
+  const s0=fx(11)+2.5,s1=s0+42,t0=fy(6.5)-12,t1=fy(6.5)+12;
+  g.append(d.rect(s0,t0,s1-s0,t1-t0,{class:'part',rx:1}));
+  g.append(d.text((s0+s1)/2,fy(6.5)+.7,'SD-Modul',{class:'lbl big onpart'}));
+  [5,8].forEach(r=>g.append(d.rect(fx(29)-1.27,fy(r)-1.27,3*P,2.54,{class:'part',rx:.3})));
+  g.append(d.circ(fx(30),fy(6.5),7.6,{class:'ghost'}));
+  g.append(d.text(fx(30),fy(6.5)+.5,'Mikrofon',{class:'lbl',style:'font-size:1.3px;stroke:var(--surface)'}));
+  // Deckelleiste
+  g.append(d.rect(SX,SY,STRIP.W,STRIP.H,{class:'board',rx:.4}));
+  for(let i=1;i<=6;i++)g.append(d.rect(SX+.5,sy(i)-.75,2.8,1.5,{class:'goldpad',rx:.6}));
+  holes(g,d,range(1,STRIP.N),range(1,6),sx,sy);
+  [[4,'Marke'],[11,'Notiz']].forEach(([j,t])=>{const x=sx(j),y=sy(3.5);g.append(d.rect(x-3,y-3,6,6,{class:'part',rx:.4}));g.append(d.circ(x,y,1.8,{class:'part'}));g.append(d.text(x,SY+STRIP.H+2.6,t,{class:'lbl dim',style:'font-size:1.2px;stroke:var(--surface)'}));});
+  g.append(d.circ(sx(8),sy(3.5),2.5,{class:'part'}));
+  g.append(d.text(sx(8),SY+STRIP.H+2.6,'LED',{class:'lbl dim',style:'font-size:1.2px;stroke:var(--surface)'}));
+  g.append(d.rect(sx(6)-3.1,sy(6)-1.1,6.2,2.2,{class:'part',rx:1}));
+  // Kabel
+  for(const k of LID){
+    const x1=fx(k.m[0]),y1=fy(k.m[1]),x2=sx(k.s[0]),y2=sy(k.s[1]);
+    const dp=`M${x1} ${y1} C${x1} ${y1+15} ${x2} ${y2-15} ${x2} ${y2}`;
+    const grp=el('g',{'data-conn':k.id});
+    grp.append(d.path(dp,{class:'halo'}));
+    grp.append(d.path(dp,{class:`w n-${k.net}`,style:'stroke-width:.6'}));
+    grp.append(d.circ(x1,y1,1.2,{class:`ring n-${k.net}`}));
+    grp.append(d.circ(x2,y2,1.15,{class:`ring n-${k.net}`}));
+    grp.append(d.text(x2+1.5,y2-1.5,k.sig,{class:'lbl',style:'font-size:1.3px;stroke:var(--surface)'},'start'));
+    g.append(grp);
+  }
+  sub(0,-4.6,'Hauptplatte, von oben');
+  sub(SX,SY-2.4,'Deckelleiste');
+  svg.append(g);
+}
+
+/* ---------- Tabellen ---------- */
+function sw(net){return `<span class="sw" style="background:var(--${net})"></span>`;}
+function fill(){
+  const tm=document.getElementById('tbMain');
+  tm.innerHTML=MW.map(w=>`<tr data-conn="${w.id}"><td>${sw(w.net)}${w.sig}</td><td>${w.from} <span class="c">${mp(w.a)}</span></td><td>${w.to} <span class="c">${mp(w.b)}</span></td><td>unten${w.bare?', blank':''}</td></tr>`).join('')
+   + LID.map(k=>`<tr data-conn="${k.id}"><td>${sw(k.net)}${k.sig}</td><td>Deckeldraht <span class="c">${mp(k.m)}</span></td><td>XIAO ${k.sig==='GND'||k.sig==='3V3'?k.sig:k.sig} <span class="c">${mp(k.x)}</span></td><td>unten umbiegen</td></tr>`).join('');
+  document.getElementById('tbStrip').innerHTML=SW.map(w=>`<tr data-conn="${w.id}"><td>${sw(w.net)}${NETNAME[w.net]}</td><td>${w.from} <span class="c">${spS(w.a)}</span></td><td>${w.to}${w.led?'':` <span class="c">${spS(w.b)}</span>`}</td><td>unten</td></tr>`).join('');
+  document.getElementById('tbLid').innerHTML=LID.map(k=>`<tr data-conn="${k.id}"><td>${sw(k.net)}${k.sig}</td><td><span class="c">${mp(k.m)}</span></td><td>Leiste <span class="c">${spS(k.s)}</span></td><td>${k.to}</td></tr>`).join('');
+}
+
+/* ---------- Hervorheben ---------- */
+let active=null;
+function highlight(id){
+  active=(active===id)?null:id;
+  document.querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('on',tr.dataset.conn===active));
+  document.querySelectorAll('svg').forEach(svg=>{
+    const has=active&&svg.querySelector(`[data-conn="${active}"]`);
+    svg.classList.toggle('focus',!!has);
+    svg.querySelectorAll('[data-conn]').forEach(e=>e.classList.toggle('hl',e.getAttribute('data-conn')===active));
+  });
+}
+document.addEventListener('click',e=>{
+  const tr=e.target.closest('tbody tr'); if(tr){highlight(tr.dataset.conn);return;}
+  const s=e.target.closest('svg [data-conn]'); if(s){highlight(s.getAttribute('data-conn'));}
+});
+
+/* ---------- Ansicht oben/unten ---------- */
+const view={main:false,strip:false};
+function redraw(){drawAll();drawMain(view.main);drawStrip(view.strip);if(active){const a=active;active=null;highlight(a);}}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  const bd=b.dataset.board; view[bd]=b.dataset.side==='bottom';
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  redraw();
+}));
+
+/* ---------- Häkchen merken (nur in diesem Browser) ---------- */
+const KEY='loetplan-gen2-v3';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+document.querySelectorAll('ol.steps').forEach(ol=>{
+  ol.querySelectorAll('li').forEach((li,i)=>{
+    const id=ol.dataset.key+'-'+i, cb=li.querySelector('input');
+    cb.id='cb-'+id;
+    cb.checked=!!state[id]; li.classList.toggle('done',cb.checked);
+    cb.addEventListener('change',()=>{state[id]=cb.checked;li.classList.toggle('done',cb.checked);try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}});
+  });
+});
+
+drawCut(); fill(); redraw();
+})();
+</script>
+
+<a href="../" class="tm-back" style="position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:9999;
+font:600 12px/1 'B612','Avenir Next',system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;color:#EDF2E7;background:#13302A;
+padding:8px 11px;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.25)">← Take-Marker</a>
+
+</body></html>
