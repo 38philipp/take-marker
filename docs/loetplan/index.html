@@ -122,11 +122,11 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
   <header class="head">
     <h1>Lötplan Gen 2</h1>
     <div class="facts">
-      <span>Hauptplatte <b>90 × 34 mm</b></span>
-      <span>Deckelleiste <b>gekürzt</b></span>
+      <span>Hauptplatte <b>90 × 34 mm</b>, kürzen auf 81</span>
+      <span>Deckelleiste <b>gestapelt</b></span>
       <span>Mikrofon <b>oben rechts, gedreht</b></span>
-      <span>Kabel zum Deckel <b>4</b></span>
-      <span>Stand <b>30.11.2026</b></span>
+      <span>Kabel zur Leiste <b>4</b></span>
+      <span>Stand <b>30.11.2026, abends</b></span>
     </div>
   </header>
 
@@ -146,7 +146,7 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
       </div>
     </div>
     <div class="fig"><svg id="svgAll" role="img" aria-label="Hauptplatte und Deckelleiste mit den vier Kabeln dazwischen"></svg></div>
-    <p class="cap">Wie aufgeklappt: Hauptplatte oben, Deckelleiste darunter. Jede Linie ist ein Kabel. Das Mikrofon steckt oben rechts auf der Hauptplatte, um 90° gedreht, seine Drähte laufen unten auf der Hauptplatte (Abschnitt 3). Antippen einer Zeile oder Linie zeigt nur dieses Kabel.</p>
+    <p class="cap">Wie aufgeklappt: Hauptplatte oben, Deckelleiste darunter. Gebaut ist die Leiste gestapelt, ca. 15 mm über XIAO und SD-Modul (gestrichelt in Abschnitt 3). Jede Linie ist ein Kabel. Das Mikrofon steckt oben rechts auf der Hauptplatte, um 90° gedreht, seine Drähte laufen unten auf der Hauptplatte. Antippen einer Zeile oder Linie zeigt nur dieses Kabel.</p>
     <div class="tbl"><table data-board="lid">
       <thead><tr><th>Kabel</th><th>Hauptplatte</th><th>Ziel</th><th>an</th></tr></thead>
       <tbody id="tbLid"></tbody>
@@ -173,6 +173,12 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
     </ol>
     <p class="cap">Zuerst schneiden, dann löten. Brechen biegt die Platte und würde fertige Lötstellen reissen.</p>
     <p class="cap"><b>Gebaut wurde anders (Foto 30.11.):</b> Die Hauptplatte ist ganz geblieben, 90 mm mit beiden Goldrändern, Spalte A bis E nach dem Z. Die Deckelleiste ist kürzer und hat links einen Goldrand. Der Schnittplan zeigt den ursprünglichen Plan.</p>
+    <h3 style="font-size:15px;margin:14px 0 4px">Jetzt noch kürzen (Empfehlung 30.11. abends)</h3>
+    <ol class="steps" data-key="trim">
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Links und rechts den Goldrand absägen</b>, je eine Lochreihe neben A und neben E′. Die Platte wird 81 statt 90 mm lang, das Gehäuse 9 mm kürzer. Links steht danach der USB-C-Stecker ca. 1.5 mm über den Rand, so erreicht ihn das Kabel durch die Gehäusewand.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Oben und unten lassen.</b> Bringt nichts: Der Akku ist 34 mm breit und gibt die Gehäusebreite vor. Oben stecken in Reihe A die Stifte und das Mikrofon reicht fast bis an den Rand.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Sägen, nicht brechen.</b> Es ist alles gelötet, Brechen biegt die Platte und reisst Lötstellen. XIAO und Mikrofon vorher abziehen, Platte zwischen Karton in den Schraubstock, Laub- oder Metallsäge langsam. Staub feucht abwischen.</div></li>
+    </ol>
   </section>
 
   <!-- 3 Hauptplatte -->
@@ -199,29 +205,29 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
           <p>Der Regler ist das dreibeinige Teil mit der grossen Lasche, Aufdruck 1117. Mit dem Durchgangsprüfer suchen, welches äussere Bein am Pin VCC hängt. Dieses Bein mit einem Stück Draht oder Zinn mit der grossen Lasche verbinden.</p>
           <p>Danach Klebeband „nur 3V3“ aufs Modul. An 5V bekäme die Karte 5 V, und MISO käme mit 5 V zurück ans XIAO.</p>
         </details></div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>XIAO 2 steckbar</b> (erledigt 26.11.): Präzisions-Leiste oben auf XIAO 2 gelötet, ihre Stifte schauen unten ca. 2 mm raus. Diese stecken in einer zweiten Präzisions-Leiste auf der Hauptplatte, Spalte B bis H, Reihe 3 und 9.
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>XIAO 2 steckbar</b> (erledigt 26.11.): Präzisions-Leiste oben auf XIAO 2 gelötet, ihre Stifte schauen unten ca. 2 mm raus. Diese stecken in einer zweiten Präzisions-Leiste auf der Hauptplatte, <b>Spalte A bis G</b>, Reihe 3 und 9 (so gebaut, laut Fotos 30.11.; der Plan hatte B bis H, gezeichnet ist jetzt A bis G).
         <details><summary>Akku-Drähte nicht vergessen</summary>
           <p>Der Akku kommt später an BAT+ und BAT− unten am XIAO. Steckt das XIAO, kommt man an die Pads nicht mehr hin: XIAO abziehen, zwei Drähte (rot, schwarz, ca. 10 cm) anlöten, seitlich herausführen. Minus liegt laut Seeed näher am USB-C.</p>
         </details></div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Lage prüfen:</b> USB-C zeigt nach links über den Rand, die kleine runde Antennenbuchse liegt unten rechts. Genau wie auf dem Steckbrett von Gen 1.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>SD-Modul</b> (erledigt 30.11.): Isolierband unter das Modul kleben, die Platte hat oben auch Kupfer. Alle 6 Winkelstifte zusammen nach unten biegen, so dass sie in Reihe 4 bis 9 gehen, GND oben. Bei euch sitzen sie laut Foto ungefähr in Spalte I, der Plan rechnet damit. Es gilt euer Loch. Modul liegt flach, Kartenschlitz nach rechts. Löten.
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>SD-Modul</b> (erledigt 30.11.): Isolierband unter das Modul kleben, die Platte hat oben auch Kupfer. Alle 6 Winkelstifte zusammen nach unten biegen, so dass sie in Reihe 4 bis 9 gehen, GND oben. Bei euch sitzen sie laut Foto in <b>Spalte H</b>, direkt neben der XIAO-Leiste. Es gilt euer Loch. Modul liegt flach, Kartenschlitz nach rechts. Löten.
         <details><summary>Biegen</summary>
           <p>Modul hinlegen, die Stifte zeigen waagrecht Richtung XIAO. Mit der Flachzange alle sechs auf einmal möglichst nah am schwarzen Plastik nach unten biegen. Reichen sie nicht ganz durch: Die Platte ist beidseitig, dann oben auf dem Pad löten.</p>
           <p>Das hintere Ende mit einem Tropfen Heisskleber fixieren, damit beim Karte-Rausdrücken nichts an den Stiften zieht.</p>
         </details></div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Mikrofon, oben rechts, um 90° gedreht</b> (entschieden 30.11.): zwei 3er-Buchsen <b>senkrecht</b>, eine in Spalte <b>B′</b>, eine in Spalte <b>E′</b>, jeweils Reihe 1 bis 3 (aufgedruckt A bis C). Die SD-Karte gleitet darunter in Reihe E bis I heraus.
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Mikrofon, oben rechts, um 90° gedreht</b>: zwei 3er-Buchsen <b>senkrecht</b>, eine in Spalte <b>A′</b>, eine in Spalte <b>D′</b>, jeweils Reihe 2 bis 4 (aufgedruckt B bis D). So habt ihr es blau angezeichnet, eine Spalte weiter innen und eine Reihe tiefer als mein Plan. Die SD-Karte gleitet darunter heraus.
         <details><summary>Wie rum das Mikrofon steckt</summary>
-          <p>Spalte E′ (aussen, beim Goldrand): oben GND, dann VDD, unten SD. Spalte B′: oben L/R, dann WS, unten SCK. Das ist das Mikrofon, wie es auf dem Foto lag, um 90° im Uhrzeigersinn gedreht. GND und L/R stehen beide in Reihe A.</p>
-          <p>Zuerst testen, bevor gelötet wird: beide Buchsen auf die Mikrofon-Stifte stecken, so an die Platte halten und die SD-Karte ganz herausziehen. Geht sie durch, Mikrofon eingesteckt lassen und die Buchsen löten, dann stehen sie gerade.</p>
+          <p>Spalte D′ (aussen): oben GND, dann VDD, unten SD. Spalte A′: oben L/R, dann WS, unten SCK. Das ist das Mikrofon, wie es auf dem Foto lag, um 90° im Uhrzeigersinn gedreht. GND und L/R stehen beide in Reihe 2 (B).</p>
+          <p><b>Knapp bei der Karte:</b> Die Karte liegt laut Foto ab knapp vor Reihe E. Die Buchse in Reihe D reicht bis auf ca. 0.5 mm an sie heran. Darum zuerst testen: beide Buchsen auf die Mikrofon-Stifte stecken, so an die Platte halten und die SD-Karte ganz herausziehen. Geht sie leicht durch, Mikrofon eingesteckt lassen und die Buchsen löten, dann stehen sie gerade. Streift sie, eine Reihe höher (A bis C): Das Mikrofon steht dann ca. 2 mm über den oberen Rand, das macht nichts.</p>
           <p>Abtrennen: mit dem Seitenschneider mitten durch den 4. Platz schneiden, der geht dabei verloren.</p>
         </details></div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Unterseite, 6 Drähte</b> vom SD-Modul zum XIAO und <b>5 Drähte plus eine Brücke</b> vom Mikrofon, siehe Liste. Die Mikro-Drähte sind lang: isolierten Draht nehmen und flach unter dem SD-Modul durchführen. Die Brücke ist blanker Draht in Reihe A von B′ nach E′ (L/R an GND). Isolierter Draht aus der Box, Enden 3 mm abisoliert, direkt an die Stifte.
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Unterseite, 6 Drähte</b> vom SD-Modul zum XIAO (erledigt 30.11.) und <b>5 Drähte plus eine Brücke</b> vom Mikrofon, siehe Liste. Die Mikro-Drähte liegen schon vorbereitet. GND und 3V3 fürs Mikrofon holt ihr direkt beim XIAO: B/2 und C/2, unten an B/3 (GND) und C/3 (3V3) gebrückt. Das ist kürzer als über das SD-Modul, gut so. Die Brücke ist blanker Draht in Reihe 2 von A′ nach D′ (L/R an GND). Isolierter Draht aus der Box, Enden 3 mm abisoliert, direkt an die Stifte.
         <details><summary>So kommt ein Draht an einen Stift</summary>
           <p>Das Lochraster hat keine Leiterbahnen. Jedes Loch ist ein eigenes Lötauge, oben und unten durchverbunden, aber mit keinem Nachbarloch. Jede Verbindung machst du selbst, mit Draht oder Zinn. Test: Durchgangsprüfer an zwei Nachbarlöcher, darf nicht piepen.</p>
           <p>1. Stift im Loch verlöten, der Stummel ragt unten 2 bis 3 mm raus. 2. Drahtende abisolieren und verzinnen (kurz Zinn drauf, dann ist es steif). 3. Draht seitlich an den Stummel legen, nicht wickeln. 4. Lötspitze so ansetzen, dass sie Stift und Draht gleichzeitig berührt, Zinn an die Stelle führen, nicht auf die Spitze. 2 bis 3 Sekunden, dann Spitze weg und den Draht still halten, bis das Zinn fest ist.</p>
           <p>Hält er nicht: Draht ins Nachbarloch stecken, dort verlöten und die zwei Lötaugen mit Zinn verbinden. Danach immer leicht am Draht ziehen.</p>
         </details></div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Deckeldrähte:</b> 4 Litzen, ca. 10 cm, aus Dupont-Kabeln geschnitten (die steifen aus der Box brechen, wenn der Deckel aufgeht). Von oben einstecken: D0, D1, D4 in Reihe 11 (Spalte B, C, F), GND in Reihe 1 (Spalte C). Unten das blanke Ende zwei Löcher weiter zum XIAO-Pin biegen und zusammen löten. Am freien Ende mit Klebeband beschriften. Wohin jedes geht: Abschnitt 1.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Drähte zur Leiste</b> (erledigt 30.11.): D0, D1, D4 in Reihe 11 (Spalte A, B, E), unten zwei Löcher weiter zum XIAO-Pin gebrückt. GND laut Plan in Reihe 1 (Spalte B), bei euch läuft dafür oben ein brauner Draht, das zeigt der Durchgangstest. Gebaut ist die Leiste gestapelt, ca. 15 mm über XIAO und SD-Modul, die Drähte sind kurz. Wohin jedes geht: Abschnitt 1.</div></li>
     </ol>
     <div class="tbl"><table data-board="main">
       <thead><tr><th>Signal</th><th>von</th><th>nach</th><th>Seite</th></tr></thead>
@@ -251,6 +257,10 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
           <p>Ein 6-mm-Taster hat vier Beine, je zwei sind innen verbunden. Die zwei Beine übers Kreuz gehören sicher nicht zusammen: Signal oben links (3/L), Masse unten rechts (5/I). Beim zweiten Taster gleich: 10/L und 12/I.</p>
         </details></div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Kabel</b> unten anlöten: D0 an 3/L, D1 an 10/L, D4 an 4/H, GND an 5/I. Danach Heisskleber über die Stellen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Leiste abstützen</b> (neu, 30.11. abends): Sie hängt nur an den Drähten. Beim Drücken federt sie nach unten, ihre Lötstellen können das Blech auf dem XIAO oder Bauteile auf dem SD-Modul berühren, das wäre ein Kurzschluss. Zwei Klötze, ca. 12 mm hoch, aus etwas Isolierendem (Moosgummi, Holz, Plastik) zwischen SD-Modul und Leiste, mit Heisskleber. Dorthin, wo unten an der Leiste keine Lötstelle ist, zum Beispiel zwischen Taster 1 und LED und zwischen LED und Taster 2.
+        <details><summary>Im Gehäuse</summary>
+          <p>Im Acryl-Gehäuse übernehmen das zwei Säulen aus je 4 Scheiben Ø 4 mm vom Laserblatt. Der Deckel liegt oben auf der Leiste, die Tasterkörper stehen durch zwei Vierecklöcher.</p>
+        </details></div></li>
     </ol>
     <div class="tbl"><table data-board="strip">
       <thead><tr><th>Brücke</th><th>von</th><th>nach</th><th>Seite</th></tr></thead>
@@ -261,11 +271,14 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
   <!-- 5 Prüfen -->
   <section id="pruefen">
     <h2><span class="n">5</span>Prüfen, bevor Strom drauf kommt</h2>
-    <ol class="steps" data-key="check">
-      <li><input type="checkbox" aria-label="erledigt"><div class="t">Multimeter auf Durchgang, XIAO noch draussen. <b>3V3 gegen GND</b> (Hauptplatte D/3 und C/3): darf <b>nicht</b> piepen. Piept es, ist irgendwo ein Kurzschluss, zuerst den suchen.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>5V</b> (B/3) gegen alle anderen Pins: nirgends Durchgang.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t">Jede Zeile aller Listen durchpiepsen.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t">Unter der Lupenlampe: keine Zinnbrücke zwischen Nachbarlöchern, vor allem an der XIAO-Leiste und bei 9/1 neben 10/2.</div></li>
+    <ol class="steps" data-key="check2">
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>XIAO aus dem Sockel ziehen</b>, Multimeter auf Durchgang. Gemessen wird in den Löchern der Sockelleiste.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Strom-Ecke beim USB-Ende:</b> 5V (A/3), GND (B/3) und 3V3 (C/3). 5V gegen GND, 3V3 gegen GND und 5V gegen 3V3: alle drei dürfen <b>nicht</b> piepen. Unten liegt dort viel Zinn ineinander. Piept es, zuerst diese Stelle mit Entlötlitze aufräumen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Nachbarn:</b> D0 (A/9) gegen D1 (B/9), die Brücken liegen direkt nebeneinander. D6 (G/9) gegen SD CS (H/9), die Löcher liegen nebeneinander. Beides darf nicht piepen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Jede Zeile der Listen durchpiepsen</b>, Sockelloch gegen Ziel. Muss piepen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Taster:</b> D0 (A/9) gegen GND (B/3) piept nur, solange Taster 1 gedrückt ist. D1 (B/9) genauso mit Taster 2. Piept es auch ohne Drücken, sitzt der Draht am falschen Taster-Bein.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>LED:</b> Diodentest (▷|), rot an D4 (E/9), schwarz an GND (B/3). Die LED glimmt schwach. Glimmt sie nur mit vertauschten Spitzen, ist sie verkehrt herum, dann gilt Abschnitt 4, LED prüfen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Leiste drücken, während das Multimeter auf GND gegen D4 und GND gegen 3V3 hängt: darf nicht piepen. Sonst berührt die Leiste beim Drücken etwas, Klötze drunter (Abschnitt 4).</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t">XIAO einstecken, USB-C an den Mac, Test-Suite: Karte, Mikrofon, beide Knöpfe, LED.</div></li>
     </ol>
   </section>
@@ -292,29 +305,29 @@ const NETNAME={gnd:'Masse',pwr:'3V3',spi:'SD-Karte',i2s:'Mikrofon',io:'Knopf/LED
 /* ---------- Daten ---------- */
 // Hauptplatte: Spalte c (A=1 … wie aufgedruckt), Reihe r gezählt von oben
 const MAIN={W:90,H:33.73,N:31,x:c=>6.9+(c-1)*P,y:r=>3.25+(r-1)*P};
-const XIAO_TOP=['5V','GND','3V3','D10','D9','D8','D7'];   // Reihe 3, Spalte B..H
-const XIAO_BOT=['D0','D1','D2','D3','D4','D5','D6'];      // Reihe 9, Spalte B..H
-const SD_PINS=['GND','VCC','MISO','MOSI','SCK','CS'];     // Spalte I (Foto), Reihe 4..9
+const XIAO_TOP=['5V','GND','3V3','D10','D9','D8','D7'];   // Reihe 3, Spalte A..G (gebaut)
+const XIAO_BOT=['D0','D1','D2','D3','D4','D5','D6'];      // Reihe 9, Spalte A..G (gebaut)
+const SD_PINS=['GND','VCC','MISO','MOSI','SCK','CS'];     // Spalte H (Foto), Reihe 4..9
 const MW=[
- {id:'m1',net:'gnd',a:[9,4],b:[3,3],sig:'GND',from:'SD GND',to:'XIAO GND'},
- {id:'m2',net:'pwr',a:[9,5],b:[4,3],sig:'3V3',from:'SD VCC',to:'XIAO 3V3'},
- {id:'m3',net:'spi',a:[9,6],b:[6,3],sig:'MISO',from:'SD MISO',to:'XIAO D9'},
- {id:'m4',net:'spi',a:[9,7],b:[5,3],sig:'MOSI',from:'SD MOSI',to:'XIAO D10'},
- {id:'m5',net:'spi',a:[9,8],b:[7,3],sig:'SCK',from:'SD SCK',to:'XIAO D8'},
- {id:'m6',net:'spi',a:[9,9],b:[8,3],sig:'CS',from:'SD CS',to:'XIAO D7'},
- {id:'m7',net:'gnd',a:[31,1],b:[9,4],sig:'GND',from:'Mikrofon GND',to:'SD GND'},
- {id:'m8',net:'pwr',a:[31,2],b:[9,5],sig:'3V3',from:'Mikrofon VDD',to:'SD VCC'},
- {id:'m9',net:'i2s',a:[31,3],b:[5,9],sig:'D3',from:'Mikrofon SD',to:'XIAO D3'},
- {id:'m10',net:'i2s',a:[28,2],b:[8,9],sig:'D6',from:'Mikrofon WS',to:'XIAO D6'},
- {id:'m11',net:'i2s',a:[28,3],b:[7,9],sig:'D5',from:'Mikrofon SCK',to:'XIAO D5'},
- {id:'m12',net:'gnd',a:[28,1],b:[31,1],sig:'GND',from:'Mikrofon L/R',to:'Mikrofon GND',bare:true},
+ {id:'m1',net:'gnd',a:[8,4],b:[2,3],sig:'GND',from:'SD GND',to:'XIAO GND'},
+ {id:'m2',net:'pwr',a:[8,5],b:[3,3],sig:'3V3',from:'SD VCC',to:'XIAO 3V3'},
+ {id:'m3',net:'spi',a:[8,6],b:[5,3],sig:'MISO',from:'SD MISO',to:'XIAO D9'},
+ {id:'m4',net:'spi',a:[8,7],b:[4,3],sig:'MOSI',from:'SD MOSI',to:'XIAO D10'},
+ {id:'m5',net:'spi',a:[8,8],b:[6,3],sig:'SCK',from:'SD SCK',to:'XIAO D8'},
+ {id:'m6',net:'spi',a:[8,9],b:[7,3],sig:'CS',from:'SD CS',to:'XIAO D7'},
+ {id:'m7',net:'gnd',a:[30,2],b:[2,2],sig:'GND',from:'Mikrofon GND',to:'XIAO GND über Brücke'},
+ {id:'m8',net:'pwr',a:[30,3],b:[3,2],sig:'3V3',from:'Mikrofon VDD',to:'XIAO 3V3 über Brücke'},
+ {id:'m9',net:'i2s',a:[30,4],b:[4,9],sig:'D3',from:'Mikrofon SD',to:'XIAO D3'},
+ {id:'m10',net:'i2s',a:[27,3],b:[7,9],sig:'D6',from:'Mikrofon WS',to:'XIAO D6'},
+ {id:'m11',net:'i2s',a:[27,4],b:[6,9],sig:'D5',from:'Mikrofon SCK',to:'XIAO D5'},
+ {id:'m12',net:'gnd',a:[27,2],b:[30,2],sig:'GND',from:'Mikrofon L/R',to:'Mikrofon GND',bare:true},
 ];
 // Deckeldrähte: m = Loch Hauptplatte, x = XIAO-Pin (unten umbiegen), s = Punkt Leiste (Spalte, Reihe)
 const LID=[
- {id:'k1',sig:'D0',net:'io',m:[2,11],x:[2,9],t:'s',s:[3,2],to:'Taster 1, Marke',lo:[0,-1.7,'middle']},
- {id:'k2',sig:'D1',net:'io',m:[3,11],x:[3,9],t:'s',s:[10,2],to:'Taster 2, Notiz',lo:[-1.4,0.45,'end']},
- {id:'k4',sig:'D4',net:'io',m:[6,11],x:[6,9],t:'s',s:[4,6],to:'Widerstand',lo:[-1.6,0.45,'end']},
- {id:'k8',sig:'GND',net:'gnd',m:[3,1],x:[3,3],t:'s',s:[5,5],to:'Masse-Draht',lo:[0,2.9,'middle']},
+ {id:'k1',sig:'D0',net:'io',m:[1,11],x:[1,9],t:'s',s:[3,2],to:'Taster 1, Marke',lo:[0,-1.7,'middle']},
+ {id:'k2',sig:'D1',net:'io',m:[2,11],x:[2,9],t:'s',s:[10,2],to:'Taster 2, Notiz',lo:[-1.4,0.45,'end']},
+ {id:'k4',sig:'D4',net:'io',m:[5,11],x:[5,9],t:'s',s:[4,6],to:'Widerstand',lo:[-1.6,0.45,'end']},
+ {id:'k8',sig:'GND',net:'gnd',m:[2,1],x:[2,3],t:'s',s:[5,5],to:'Masse-Draht',lo:[0,2.9,'middle']},
 ];
 // Deckelleiste (gekürzt): Spalte j 1..13 gezeichnet, Reihe i 1..6
 const STRIP={N:12,W:3.9+13*P,H:17.78,x:j=>3.9+j*P,y:i=>i*P,row:i=>'MLKJIH'[i-1]};
@@ -392,38 +405,41 @@ function drawMain(mirror){
   for(let r=1;r<=12;r++)g.append(d.text(mirror?W+2.4:-2.4,fy(r)+.45,String(r),{class:'axis'}));
   g.append(d.text(W/2,-7.2,mirror?'Unterseite, gespiegelt':'Oberseite',{class:'lbl mid dim',style:'stroke:none'}));
 
-  // XIAO
-  const xc=fx(5), yc=fy(6);
+  // XIAO, Stifte in Spalte A bis G
+  const xc=fx(4), yc=fy(6);
   g.append(d.rect(xc-11.76,yc-3.6,7.2,7.2,{class:pc,rx:.6}));        // USB-C
   g.append(d.rect(xc-10.5,yc-8.9,21,17.8,{class:pc,rx:1.4}));
-  g.append(d.circ(fx(8)-.6,fy(9)-3.6,.95,{class:pc}));                 // Antenne
+  g.append(d.circ(fx(7)-.6,fy(9)-3.6,.95,{class:pc}));                 // Antenne
   if(!mirror){g.append(d.text(xc-8.26,yc+.5,'USB-C',{class:'lbl onpart',style:'font-size:1.1px'}));}
   g.append(d.text(xc+1.6,yc-.2,'XIAO 2',{class:'lbl big onpart'}));
   g.append(d.text(xc+1.6,yc+2.2,'USB-C links',{class:'lbl onpart dim',style:'font-size:1.15px'}));
-  XIAO_TOP.forEach((n,i)=>{const c=2+i;g.append(d.rect(fx(c)-.7,fy(3)-.7,1.4,1.4,{class:'pin'}));g.append(d.text(fx(c),fy(3)+2.3,n,{class:'lbl onpart',style:'font-size:1.1px'}));});
-  XIAO_BOT.forEach((n,i)=>{const c=2+i;g.append(d.rect(fx(c)-.7,fy(9)-.7,1.4,1.4,{class:'pin'}));g.append(d.text(fx(c),fy(9)-1.4,n,{class:'lbl onpart',style:'font-size:1.1px'}));});
-  g.append(d.circ(fx(2),fy(3),1.35,{class:'free'}));                    // 5V frei
-  g.append(d.text(fx(2),fy(2)-.1,'frei',{class:'lbl',style:'font-size:1.05px;fill:var(--cut)'}));
+  XIAO_TOP.forEach((n,i)=>{const c=1+i;g.append(d.rect(fx(c)-.7,fy(3)-.7,1.4,1.4,{class:'pin'}));g.append(d.text(fx(c),fy(3)+2.3,n,{class:'lbl onpart',style:'font-size:1.1px'}));});
+  XIAO_BOT.forEach((n,i)=>{const c=1+i;g.append(d.rect(fx(c)-.7,fy(9)-.7,1.4,1.4,{class:'pin'}));g.append(d.text(fx(c),fy(9)-1.4,n,{class:'lbl onpart',style:'font-size:1.1px'}));});
+  g.append(d.circ(fx(1),fy(3),1.35,{class:'free'}));                    // 5V frei
+  g.append(d.text(fx(1),fy(2)-.1,'frei',{class:'lbl',style:'font-size:1.05px;fill:var(--cut)'}));
 
   // SD-Modul
-  const sx0=fx(9)+2.5,sx1=sx0+42,sy0=fy(6.5)-12,sy1=fy(6.5)+12;
+  const sx0=fx(9.5),sx1=sx0+42.4,sy0=fy(6.5)-12,sy1=fy(6.5)+12;
   g.append(d.rect(sx0,sy0,sx1-sx0,sy1-sy0,{class:pc,rx:1}));
   g.append(d.rect(sx0,fy(4)-1.3,2.5,fy(9)-fy(4)+2.6,{class:pc}));      // Stiftleiste
   g.append(d.rect(sx0+22.6,sy0+2.6,18,sy1-sy0-5.2,{class:pc,rx:.4}));   // Kartenhalter
   g.append(d.rect(sx0+9.1,sy0+1.2,5.6,4.6,{class:pc,rx:.3}));           // 1117
-  SD_PINS.forEach((n,i)=>{const r=4+i;g.append(d.line(fx(9),fy(r),sx0+1.25,fy(r),{class:'leg'}));g.append(d.rect(fx(9)-.6,fy(r)-.6,1.2,1.2,{class:'pin'}));g.append(d.text(sx0+3.3,fy(r)+.45,n,{class:'lbl onpart',style:'font-size:1.15px'},'start'));});
+  SD_PINS.forEach((n,i)=>{const r=4+i;g.append(d.line(fx(8),fy(r),sx0+1.25,fy(r),{class:'leg'}));g.append(d.rect(fx(8)-.6,fy(r)-.6,1.2,1.2,{class:'pin'}));g.append(d.text(sx0+3.3,fy(r)+.45,n,{class:'lbl onpart',style:'font-size:1.15px'},'start'));});
   g.append(d.text(sx0+11.9,sy0+4.0,'1117',{class:'lbl onpart',style:'font-size:1.05px'}));
   g.append(d.text(sx0+11.9,sy0+7.3,'überbrücken',{class:'lbl onpart dim',style:'font-size:1.0px'}));
   g.append(d.text(sx0+31.6,fy(6.5)-.3,'Karte',{class:'lbl mid onpart'}));
   g.append(d.text(sx0+31.6,fy(6.5)+2.1,mirror?'← raus':'raus →',{class:'lbl onpart dim',style:'font-size:1.15px'}));
   g.append(d.text(sx0+20.1,sy1-1.2,'SD-Modul, liegt flach',{class:'lbl onpart dim',style:'font-size:1.15px'}));
 
-  // Mikrofon oben rechts, gedreht: Buchsen senkrecht in B′ (28) und E′ (31), Reihe 1 bis 3
-  [28,31].forEach(c=>g.append(d.rect(fx(c)-1.27,fy(1)-1.27,2.54,3*P,{class:pc,rx:.3})));
-  ['GND','VDD','SD'].forEach((n,k)=>{g.append(d.rect(fx(31)-.55,fy(1+k)-.55,1.1,1.1,{class:'pin'}));g.append(d.text(fx(31)-1.6,fy(1+k)+.35,n,{class:'lbl',style:'font-size:.9px'},'end'));});
-  ['L/R','WS','SCK'].forEach((n,k)=>{g.append(d.rect(fx(28)-.55,fy(1+k)-.55,1.1,1.1,{class:'pin'}));g.append(d.text(fx(28)+1.6,fy(1+k)+.35,n,{class:'lbl',style:'font-size:.9px'},'start'));});
-  g.append(d.circ(fx(29.5),fy(2),7.6,{class:'ghost'}));
-  g.append(d.text(fx(29.5),fy(2)+7.1,'Mikrofon',{class:'lbl dim',style:'font-size:1.1px'}));
+  // Mikrofon oben rechts, gedreht: Buchsen senkrecht in A′ (27) und D′ (30), Reihe 2 bis 4, wie angezeichnet
+  [27,30].forEach(c=>g.append(d.rect(fx(c)-1.27,fy(2)-1.27,2.54,3*P,{class:pc,rx:.3})));
+  ['GND','VDD','SD'].forEach((n,k)=>{g.append(d.rect(fx(30)-.55,fy(2+k)-.55,1.1,1.1,{class:'pin'}));g.append(d.text(fx(30)-1.6,fy(2+k)+.35,n,{class:'lbl',style:'font-size:.9px'},'end'));});
+  ['L/R','WS','SCK'].forEach((n,k)=>{g.append(d.rect(fx(27)-.55,fy(2+k)-.55,1.1,1.1,{class:'pin'}));g.append(d.text(fx(27)+1.6,fy(2+k)+.35,n,{class:'lbl',style:'font-size:.9px'},'start'));});
+  g.append(d.circ(fx(28.5),fy(3),7.6,{class:'ghost'}));
+  g.append(d.text(fx(28.5),fy(3)+7.1,'Mikrofon',{class:'lbl dim',style:'font-size:1.1px'}));
+  // Deckelleiste liegt darüber (gestapelt, ca. 15 mm hoch)
+  g.append(d.rect(16.0,11.8,36.9,17.78,{class:'ghost',style:'stroke-dasharray:1 .7;fill:none'}));
+  g.append(d.text(mirror?1:W-1,H+2.6,'gestrichelt: Deckelleiste liegt darüber, ca. 15 mm hoch',{class:'lbl dim',style:'font-size:1.1px;stroke:none'},mirror?'start':'end'));
 
   // Drähte SD → XIAO (Unterseite)
   for(const w of MW){
@@ -514,16 +530,16 @@ function drawAll(){
   holes(g,d,range(1,MAIN.N),range(1,12),fx,fy);
   for(let c=1;c<=MAIN.N;c++)g.append(d.text(fx(c),1.45,colName(c),{class:'axis'}));
   for(let r=1;r<=12;r++)g.append(d.text(-2.4,fy(r)+.45,String(r),{class:'axis'}));
-  const xc=fx(5), yc=fy(6);
+  const xc=fx(4), yc=fy(6);
   g.append(d.rect(xc-11.76,yc-3.6,7.2,7.2,{class:'part',rx:.6}));
   g.append(d.rect(xc-10.5,yc-8.9,21,17.8,{class:'part',rx:1.4}));
   g.append(d.text(xc+1.6,yc+.6,'XIAO 2',{class:'lbl big onpart'}));
-  const s0=fx(9)+2.5,s1=s0+42,t0=fy(6.5)-12,t1=fy(6.5)+12;
+  const s0=fx(9.5),s1=s0+42.4,t0=fy(6.5)-12,t1=fy(6.5)+12;
   g.append(d.rect(s0,t0,s1-s0,t1-t0,{class:'part',rx:1}));
   g.append(d.text((s0+s1)/2,fy(6.5)+.7,'SD-Modul',{class:'lbl big onpart'}));
-  [28,31].forEach(c=>g.append(d.rect(fx(c)-1.27,fy(1)-1.27,2.54,3*P,{class:'part',rx:.3})));
-  g.append(d.circ(fx(29.5),fy(2),7.6,{class:'ghost'}));
-  g.append(d.text(fx(29.5),fy(2)+7.1,'Mikrofon',{class:'lbl',style:'font-size:1.3px;stroke:var(--surface)'}));
+  [27,30].forEach(c=>g.append(d.rect(fx(c)-1.27,fy(2)-1.27,2.54,3*P,{class:'part',rx:.3})));
+  g.append(d.circ(fx(28.5),fy(3),7.6,{class:'ghost'}));
+  g.append(d.text(fx(28.5),fy(3)+7.1,'Mikrofon',{class:'lbl',style:'font-size:1.3px;stroke:var(--surface)'}));
   // Deckelleiste
   g.append(d.rect(SX,SY,STRIP.W,STRIP.H,{class:'board',rx:.4}));
   for(let i=1;i<=6;i++)g.append(d.rect(SX+.5,sy(i)-.75,2.8,1.5,{class:'goldpad',rx:.6}));
@@ -554,7 +570,7 @@ function sw(net){return `<span class="sw" style="background:var(--${net})"></spa
 function fill(){
   const tm=document.getElementById('tbMain');
   tm.innerHTML=MW.map(w=>`<tr data-conn="${w.id}"><td>${sw(w.net)}${w.sig}</td><td>${w.from} <span class="c">${mp(w.a)}</span></td><td>${w.to} <span class="c">${mp(w.b)}</span></td><td>unten${w.bare?', blank':''}</td></tr>`).join('')
-   + LID.map(k=>`<tr data-conn="${k.id}"><td>${sw(k.net)}${k.sig}</td><td>Deckeldraht <span class="c">${mp(k.m)}</span></td><td>XIAO ${k.sig==='GND'||k.sig==='3V3'?k.sig:k.sig} <span class="c">${mp(k.x)}</span></td><td>unten umbiegen</td></tr>`).join('');
+   + LID.map(k=>`<tr data-conn="${k.id}"><td>${sw(k.net)}${k.sig}</td><td>Draht zur Leiste <span class="c">${mp(k.m)}</span></td><td>XIAO ${k.sig==='GND'||k.sig==='3V3'?k.sig:k.sig} <span class="c">${mp(k.x)}</span></td><td>unten umbiegen</td></tr>`).join('');
   document.getElementById('tbStrip').innerHTML=SW.map(w=>`<tr data-conn="${w.id}"><td>${sw(w.net)}${NETNAME[w.net]}</td><td>${w.from} <span class="c">${spS(w.a)}</span></td><td>${w.to}${w.led?'':` <span class="c">${spS(w.b)}</span>`}</td><td>unten</td></tr>`).join('');
   document.getElementById('tbLid').innerHTML=LID.map(k=>`<tr data-conn="${k.id}"><td>${sw(k.net)}${k.sig}</td><td><span class="c">${mp(k.m)}</span></td><td>Leiste <span class="c">${spS(k.s)}</span></td><td>${k.to}</td></tr>`).join('');
 }
