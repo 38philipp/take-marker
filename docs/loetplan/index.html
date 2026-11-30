@@ -288,7 +288,11 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
     <h2><span class="n">6</span>Später: Akku, Schalter, Gehäuse</h2>
     <ol class="steps" data-key="later">
       <li><input type="checkbox" aria-label="erledigt"><div class="t">Strom messen. Der bestellte Akku hat 1000 mAh, bei unter ca. 105 mA reicht er für 8 Stunden.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t">Akku und Schalter kommen an BAT+ und BAT− unten am XIAO, nicht an 5V. Zuerst muss das LCSC-Paket da sein (Schalter), dann der Akku. Vorher mit dem Multimeter prüfen, welches Akkukabel Plus ist.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Akku und Schalter kommen an BAT+ und BAT− unten am XIAO, nicht an 5V. Zuerst muss das LCSC-Paket da sein (Schalter), dann der Akku. Vorher mit dem Multimeter prüfen, welches Akkukabel Plus ist.
+        <details><summary>Vorübergehend über die zwei Steckstifte oben links</summary>
+          <p>Geht, wenn die Stifte an BAT+ und BAT− hängen: XIAO abziehen, zwei Drähte an die Pads unten löten, zu den Stiften führen, die Verbindung zu 5V und 3V3 auf der Platte trennen. Bis der Schalter da ist, ist der Stecker das Ein und Aus.</p>
+          <p>Nicht an 3V3: Ein voller Akku hat 4.2 V, das XIAO verträgt dort höchstens 3.6 V. Nicht an 5V: Dort hängt USB direkt dran. Steckt das USB-Kabel, bekommt der Akku ungeregelt 5 V, und laden über das XIAO geht nicht.</p>
+        </details></div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t">Gehäuse aus Acryl: Entwurf mit Schnittdateien auf <a href="https://38philipp.github.io/take-marker/gehaeuse/" target="_blank" rel="noopener">der Projektseite</a>. Vor dem Lasern die Höhen messen, die dort stehen.</div></li>
     </ol>
   </section>
