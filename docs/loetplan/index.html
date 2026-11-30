@@ -290,8 +290,8 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
       <li><input type="checkbox" aria-label="erledigt"><div class="t">Strom messen. Der bestellte Akku hat 1000 mAh, bei unter ca. 105 mA reicht er für 8 Stunden.</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t">Akku und Schalter kommen an BAT+ und BAT− unten am XIAO, nicht an 5V. Zuerst muss das LCSC-Paket da sein (Schalter), dann der Akku. Vorher mit dem Multimeter prüfen, welches Akkukabel Plus ist.
         <details><summary>Vorübergehend über die zwei Steckstifte oben links</summary>
-          <p>Geht, wenn die Stifte an BAT+ und BAT− hängen: XIAO abziehen, zwei Drähte an die Pads unten löten, zu den Stiften führen, die Verbindung zu 5V und 3V3 auf der Platte trennen. Bis der Schalter da ist, ist der Stecker das Ein und Aus.</p>
-          <p>Nicht an 3V3: Ein voller Akku hat 4.2 V, das XIAO verträgt dort höchstens 3.6 V. Nicht an 5V: Dort hängt USB direkt dran. Steckt das USB-Kabel, bekommt der Akku ungeregelt 5 V, und laden über das XIAO geht nicht.</p>
+          <p><b>9-V-Batterie über das Steckbrett-Netzteil</b> (wie bei Gen 1), Jumper auf 3.3 V, an 3V3 und GND: geht. Vorher am Stecker messen, dass 3.3 V herauskommen und nicht 5 V. 5 V an 3V3 zerstört das XIAO. Nie gleichzeitig mit dem USB-Kabel. Der Schalter am Netzteil ist das Ein und Aus.</p>
+          <p><b>Den LiPo nicht an diese Stifte</b>, solange sie an 3V3 oder 5V hängen. Ein voller LiPo hat 4.2 V, das XIAO verträgt an 3V3 höchstens 3.6 V. An 5V hängt USB direkt, ein eingestecktes Kabel gibt dem Akku ungeregelt 5 V. Der LiPo kommt an BAT+ und BAT− unten am XIAO, dann lädt es ihn auch. Über das Steckbrett-Netzteil geht er nicht: Das braucht über 6.5 V am Eingang.</p>
         </details></div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t">Gehäuse aus Acryl: Entwurf mit Schnittdateien auf <a href="https://38philipp.github.io/take-marker/gehaeuse/" target="_blank" rel="noopener">der Projektseite</a>. Vor dem Lasern die Höhen messen, die dort stehen.</div></li>
     </ol>
