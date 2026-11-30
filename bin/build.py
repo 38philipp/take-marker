@@ -67,6 +67,8 @@ def main():
     shutil.copy(PU / "platine/kicad/take-marker.kicad_pro", dl)
     ganze_seite(PU / "code/testsuite/testsuite.html", SITE / "testsuite/index.html")
     ganze_seite(PU / "code/auswertung/auswertung.html", SITE / "auswertung/index.html")
+    shutil.copytree(PU / "gehaeuse", SITE / "gehaeuse", ignore=shutil.ignore_patterns("*.py", "__pycache__"))
+    ganze_seite(SITE / "gehaeuse/index.html", SITE / "gehaeuse/index.html")
     shutil.copy(ROOT / "start.html", SITE / "index.html")
     shutil.copy(PU / "platine/bilder/render-iso.png", SITE / "vorschau.png")
     (SITE / ".nojekyll").write_text("")
