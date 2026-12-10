@@ -84,7 +84,7 @@ details p{font-size:14px;margin:8px 0}
 <header class="top">
   <div>
     <h1>Take-Marker Gen 3 im Acrylgehäuse</h1>
-    <p class="lede">Lagen aus 3 mm Acryl, gelasert, in vier Gruppen verklebt und mit vier Schrauben M3 zusammengehalten. Drehen, auseinanderziehen, Teile anklicken.</p>
+    <p class="lede">Lagen aus 3 mm Acryl, gelasert, in vier Gruppen verklebt und mit drei Schrauben M3 zusammengehalten. Drehen, auseinanderziehen, Teile anklicken.</p>
     <dl class="figs" id="figs"></dl>
   </div>
   <button class="btn" id="theme" type="button">Dunkel</button>
@@ -299,7 +299,7 @@ function name(i) {
   if (i.kind === 'lage') return `Lage ${d.n} · ${d.name}`;
   if (i.kind === 'schraube') return `Schraube ${V.screw}`;
   if (i.kind === 'mutter') return 'Mutter M3';
-  if (i.kind === 'fuss') return 'Blitzschuh-Fuss (vorhanden)';
+  if (i.kind === 'fuss') return 'Blitzschuh-Fuss (vorhanden, geklebt)';
   if (d.sub && d.name === 'Taster') return 'Tasterknopf';
   if (d.sub && d.name === 'Mikrofon') return 'Stiftenden oben am Mikrofon';
   if (d.name === 'Taster' && i.knopf) return `Taster ${i.knopf}`;
@@ -309,16 +309,17 @@ const I = () => V.info;
 function text(i) {
   const d = i.d, n = d.name || '';
   if (i.kind === 'lage') {
-    const t = {'Boden':'1 mm kleiner als die anderen Lagen, dadurch eine weiche, gestufte Kante. Loch für die Schraube des Blitzschuh-Fusses.',
-      'Zwischenboden, Muttern':'Sechskant-Taschen für die vier Muttern M3 und Platz für den Schraubenkopf des Fusses.',
+    const t = {'Boden':'1 mm kleiner als die anderen Lagen, dadurch eine weiche, gestufte Kante. Darunter wird der Blitzschuh-Fuss geklebt.',
+      'Akkufach, Muttern':'Erste Akkufach-Lage, mit Sechskant-Taschen für die drei Muttern M3.',
+      'Zwischenboden, Muttern':'Gibt es seit 10.12. nicht mehr, die Muttern liegen in Lage 2 (Akkufach).',
       'Akkufach':I().akku, 'Platinenauflage':'Die Platine liegt auf 1.5 mm Rand. Aussparungen für den Kartensockel unten und das Akkukabel.',
       'Platinenrahmen':I().schalter, 'Rahmen mit Haltekante':'Eine Zunge drückt die Platine an der Kartenseite nach unten.',
       'Rahmen':'Hält Platz frei für XIAO, Taster und Mikrofon.', 'Deckel':`${I().mic} ${I().led} Zwei Schlitze für die Stössel.`}[n] || '';
     return t + (V.usb_lagen.includes(d.n) ? ' ' + I().usb : '');
   }
-  if (i.kind === 'schraube') return `Vier Stück, von oben durch alle Lagen bis in die Mutter in Lage 2. Länge aus der Gehäusehöhe: ${V.H} mm minus Boden.`;
+  if (i.kind === 'schraube') return `Drei Stück (die Ecke USB/Schalter bleibt frei fürs XIAO), von oben durch alle Lagen bis in die Mutter in Lage 2. Länge aus der Gehäusehöhe: ${V.H} mm minus Boden.`;
   if (i.kind === 'mutter') return 'Liegt in der Sechskant-Tasche von Lage 2, wird beim Kleben der Wanne eingelegt.';
-  if (i.kind === 'fuss') return 'Der vorhandene Fuss für den Kamera-Blitzschuh, mit einer Schraube M4 durch den Boden. Ihr Kopf liegt in Lage 2.';
+  if (i.kind === 'fuss') return 'Der vorhandene Fuss für den Kamera-Blitzschuh, mittig unter den Boden geklebt (2-Komponenten-Kleber). Ohne Zwischenboden gibt es keinen Platz für einen Schraubenkopf unter dem Akku.';
   if (i.kind === 'stueck') return n === 'Stössel' ? I().stoessel : 'Aus Acryl, wird oben auf den Stössel geklebt. Kreis = Marke setzen, Dreieck = Sprachnotiz.';
   if (d.sub && n === 'Taster') return 'Der Knopf, auf dem der Stössel steht.';
   if (d.sub && n === 'Mikrofon') return 'Die höchste Stelle der Elektronik. Abgezwickt wird das Gehäuse eine Lage (3 mm) niedriger: oben bei «Stiftenden» umschalten.';
@@ -337,7 +338,7 @@ function detail() {
   if (st.by === 'step') {
     const G = V.groups[st.step];
     el.innerHTML = G ? `<h2>Schritt ${st.step + 1} von ${nG() + 1}</h2><h3>${esc(G.name)}</h3><p class="meta">Lage ${G.first} bis ${G.last} · ${esc(G.glue)}</p><p>${esc(G.inside)}.</p>`
-      : `<h2>Schritt ${nG() + 1} von ${nG() + 1}</h2><h3>Verschrauben</h3><p class="meta">4 × ${esc(V.screw)}</p><p>Die Gruppen aufeinanderlegen und von oben verschrauben. Die Muttern liegen schon in Lage 2.</p>`;
+      : `<h2>Schritt ${nG() + 1} von ${nG() + 1}</h2><h3>Verschrauben</h3><p class="meta">${V.screws.length} × ${esc(V.screw)}</p><p>Die Gruppen aufeinanderlegen und von oben verschrauben. Die Muttern liegen schon in Lage 2.</p>`;
     return;
   }
   const i = st.sel[0];
@@ -364,11 +365,11 @@ function hits(ev) {
 
 // Seitenleiste aufbauen
 function figs() {
-  $('#figs').innerHTML = [['Aussenmass', `${V.Lo} × ${V.Wo} × ${V.H} mm`], ['Mit Tasterkappen', `${V.top} mm hoch`], ['Lagen', `${V.lagen} × ${V.T} mm`], ['Schrauben', `4 × ${V.screw}`]]
+  $('#figs').innerHTML = [['Aussenmass', `${V.Lo} × ${V.Wo} × ${V.H} mm`], ['Mit Tasterkappen', `${V.top} mm hoch`], ['Lagen', `${V.lagen} × ${V.T} mm`], ['Schrauben', `${V.screws.length} × ${V.screw}`]]
     .map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
 }
 function steps() {
-  $('#steps').innerHTML = V.groups.map((g, k) => [k, g.name, `Lage ${g.first}–${g.last}`]).concat([[nG(), 'Verschrauben', `4 × ${V.screw}`]])
+  $('#steps').innerHTML = V.groups.map((g, k) => [k, g.name, `Lage ${g.first}–${g.last}`]).concat([[nG(), 'Verschrauben', `${V.screws.length} × ${V.screw}`]])
     .map(([k, a, b]) => `<li><button type="button" data-s="${k}" aria-pressed="${st.step === k}"><b>${k + 1}</b><span>${esc(a)}<small>${esc(b)}</small></span></button></li>`).join('')
     + `<li><button type="button" data-s="-1" aria-pressed="${st.step < 0}"><b>✓</b><span>Alles zeigen<small>fertiges Gehäuse</small></span></button></li>`;
 }
@@ -377,7 +378,7 @@ function side() {
   const L = D.varianten.lassen, K = D.varianten.gekuerzt;
   $('#vari').innerHTML = `<button type="button" data-k="lassen" aria-pressed="${V === L}">lassen · ${L.H} mm</button><button type="button" data-k="gekuerzt" aria-pressed="${V === K}">abzwicken · ${K.H} mm</button>`;
   const est = D.mess.filter(m => !m.gemessen).map(m => m.key);
-  $('#est').innerHTML = est.map(massLi).join('') + `<li><span>Stiftenden am Mikrofon abzwicken?</span><b>${L.H} / ${K.H} mm</b><span class="tag est">offen</span><small>Mit Stiftenden ${L.lagen} Lagen, abgezwickt ${K.lagen}. Oben unter «Darstellung» umschalten.</small></li>`;
+  $('#est').innerHTML = est.map(massLi).join('') + `<li><span>Stiftenden am Mikrofon abzwicken</span><b>${K.H} mm</b><span class="tag est">entschieden 10.12.</span><small>Abgezwickt ${K.lagen} Lagen, mit Stiftenden wären es ${L.lagen} (${L.H} mm). Oben unter «Darstellung» umschaltbar.</small></li>`;
   $('#ok').innerHTML = D.mess.filter(m => m.gemessen).map(m => massLi(m.key)).join('');
   const N = V.info, keys = [['USB-C', 'usb'], ['Schalter', 'schalter'], ['LED', 'led'], ['Mikrofon', 'mic'], ['Akku', 'akku'], ['Knöpfe', 'stoessel']];
   $('#notes').innerHTML = keys.filter(([, k]) => N[k]).map(([a, k]) => `<p><b>${a}:</b> ${esc(N[k])}</p>`).join('')
