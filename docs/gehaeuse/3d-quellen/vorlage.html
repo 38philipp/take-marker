@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gehäuse Gen 3 in 3D</title>
+<meta name="claude:search" content="Drehbares 3D-Modell eines gelaserten Gehäuses aus Acryl für ein kleines Aufnahmegerät auf einer Platine. Man dreht und zoomt das Modell, zieht es per Regler auseinander (Explosionsansicht), geht die Bauschritte durch, klickt Lagen und Bauteile an und schaltet Acrylfarbe und Höhe um. Liegt auf einer grünen Schneidematte, wie ein CAD-Viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400&display=swap">
+<style>
+/* VOICE: Werkstattblatt, sachlich und ruhig, wie die übrigen Seiten im Projekt.
+   IDEA: das Gehäuse liegt auf der grünen Schneidematte neben dem Laser.
+   PICTURE: das drehbare Modell selbst, gross, mit Explosionsregler darunter.
+   COLOUR and TYPE: Mattengrün und dunkles Grün aus gehaeuse.py, Laserrot als einziger Akzent (rot = schneiden); B612.
+   LAYOUT: Titel mit Kennzahlen oben, Modell links, Bedienung und Auswahl rechts, unter 900 px untereinander. */
+:root{
+  --bg:#E8EEE3; --panel:#F5F8F1; --mat:#DCE6D3; --grid:#C6D6BE; --grid2:#A6BF9D;
+  --ink:#13302A; --ink2:#4A645B; --line:#C2D2BB; --chip:#FFFFFF;
+  --accent:#D3322A; --glassedge:#3E7C92; --ok:#2F7D4F; --est:#9A6A00; --estbg:#FFF1C7;
+  --sans:'B612','Avenir Next','Segoe UI',system-ui,sans-serif; --mono:'B612 Mono',Consolas,Menlo,monospace;
+  color-scheme:light}
+:root[data-theme=dark]{
+  --bg:#0E1614; --panel:#141E1B; --mat:#111B18; --grid:#1C2A25; --grid2:#2B4038;
+  --ink:#DCEBE2; --ink2:#9FB6AB; --line:#2A3B35; --chip:#1A2622;
+  --accent:#FF5A4E; --glassedge:#7FC1D6; --ok:#6CC08F; --est:#F0C350; --estbg:#3A3018; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:end;padding:22px max(3vw,16px) 16px;max-width:1500px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:700}
+.lede{margin:0;color:var(--ink2);max-width:62ch}
+.figs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.figs div{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.figs dt{font-size:13px;color:var(--ink2)}.figs dd{margin:0;font:700 17px/1.3 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--chip);border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--ink2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;padding:0 max(3vw,16px) 24px;max-width:1500px;margin:0 auto}
+.stage{position:relative;height:clamp(460px,calc(100vh - 190px),900px);border-radius:16px;overflow:hidden;background:var(--mat);border:1px solid var(--line)}
+#view{position:absolute;inset:0}#view canvas{display:block;touch-action:none}
+.views{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px)}
+.views .btn{min-height:38px;padding:0 12px;font-size:14px;background:color-mix(in srgb,var(--chip) 88%,transparent)}
+.views .btn[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.boom{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;
+  background:color-mix(in srgb,var(--chip) 90%,transparent);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px}
+.boom span{color:var(--ink2);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:pointer;margin:0}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s}
+.hint{position:absolute;right:14px;top:14px;margin:0;font-size:13px;color:var(--ink2);text-align:right}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--ink2)}
+.panel{display:grid;gap:12px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{font-size:17px;margin:0 0 10px}
+.row{display:grid;gap:6px;margin-bottom:12px}.row:last-child{margin-bottom:0}
+.row>label,.row>.lab{font-size:14px;color:var(--ink2)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:40px;border:0;background:var(--chip);cursor:pointer;font-size:14px;padding:4px 6px;line-height:1.2}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.sw{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:15px}
+.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps button{width:100%;text-align:left;min-height:44px;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:6px 12px;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--ink2);font:13px var(--mono)}
+.steps small{display:block;color:var(--ink2);font-size:13px}
+.steps button[aria-pressed=true]{border-color:var(--accent)}.steps button[aria-pressed=true] b{background:var(--accent);border-color:var(--accent);color:#fff}
+#detail h3{font-size:17px;margin:0 0 4px;line-height:1.25}
+#detail p{margin:0 0 8px;font-size:15px}
+.meta{color:var(--ink2);font-size:14px!important}
+.empty{color:var(--ink2)}
+.mass{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.mass li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:baseline;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+.mass b{font:700 14px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:12px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.tag.ok{color:var(--ok);border:1px solid currentColor}.tag.est{color:var(--est);background:var(--estbg)}
+.mass small{grid-column:1/-1;color:var(--ink2);font-size:13px}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+details p{font-size:14px;margin:8px 0}
+.more{font-size:13px!important;color:var(--accent)}
+.foot{max-width:1500px;margin:0 auto;padding:0 max(3vw,16px) 28px;font-size:13px;color:var(--ink2)}
+.foot code{font-family:var(--mono)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(360px,62vh,620px)}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hint{display:none}.boom{grid-template-columns:minmax(0,1fr)}.boom span{display:none}.views .btn{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style></head><body>
+<header class="top">
+  <div>
+    <h1>Take-Marker Gen 3 im Acrylgehäuse</h1>
+    <p class="lede">Lagen aus 3 mm Acryl, gelasert, in vier Gruppen verklebt und mit vier Schrauben M3 zusammengehalten. Drehen, auseinanderziehen, Teile anklicken.</p>
+    <dl class="figs" id="figs"></dl>
+  </div>
+  <button class="btn" id="theme" type="button">Dunkel</button>
+</header>
+<main class="wrap">
+  <section class="stage" aria-label="3D-Modell">
+    <div id="view"></div>
+    <div class="views" role="group" aria-label="Ansicht">
+      <button class="btn" type="button" data-v="schraeg" aria-pressed="true">Schräg</button>
+      <button class="btn" type="button" data-v="oben" aria-pressed="false">Oben</button>
+      <button class="btn" type="button" data-v="seite" aria-pressed="false">Seite</button>
+      <button class="btn" type="button" data-v="usb" aria-pressed="false">USB-Seite</button>
+      <button class="btn" type="button" data-v="mic" aria-pressed="false">Mikrofon-Seite</button>
+    </div>
+    <p class="hint">Ziehen: drehen · Rad: zoomen · Rechte Taste: verschieben</p>
+    <div class="tip" id="tip"></div>
+    <div class="boom"><span>Zusammengebaut</span><input id="boom" type="range" min="0" max="100" value="0" aria-label="Explosion"><span>Auseinander</span></div>
+  </section>
+  <aside class="panel">
+    <section class="card" id="detail" aria-live="polite"></section>
+    <section class="card">
+      <h2>Darstellung</h2>
+      <div class="row"><span class="lab">Acryl</span><div class="seg" id="acryl" role="group" aria-label="Acryl"></div></div>
+      <div class="row"><span class="lab">Stiftenden oben am Mikrofon</span><div class="seg" id="vari" role="group" aria-label="Stiftenden"></div></div>
+      <div class="row">
+        <label class="sw"><input type="checkbox" id="elek" checked> Elektronik zeigen</label>
+        <label class="sw"><input type="checkbox" id="schr" checked> Schrauben und Muttern</label>
+        <label class="sw"><input type="checkbox" id="cut"> Längs aufschneiden</label>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Zusammenbau</h2>
+      <ol class="steps" id="steps"></ol>
+    </section>
+    <section class="card">
+      <h2>Noch geschätzt</h2>
+      <ul class="mass" id="est"></ul>
+      <details><summary>Schon gemessen</summary><ul class="mass" id="ok"></ul></details>
+    </section>
+    <section class="card"><details><summary>Hinweise aus dem Entwurf</summary><div id="notes"></div></details></section>
+  </aside>
+</main>
+<p class="foot">Erzeugt aus <code>gehaeuse.py</code>, gleiche Masse wie die Schnittdateien in <code>dateien/</code>. Nach neuen Massen in <code>MESS</code>: <code>python3 gehaeuse_3d.py</code>. Explosionsbild, Schnitt und Teileliste: <code>index.html</code>.</p>
+<script>
+/*__THREE__*/
+</script>
+<script>
+(() => {
+const D = /*__DATEN__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GAP = 18;
+const MESSNAME = {g3_sd:'Kartensockel unter der Platine', g3_dicke:'Platine dick', g3_usb:'Oberkante USB-C über Platinen-Unterseite',
+  g3_mic:'Oberfläche Mikrofon über Platinen-Unterseite', g3_mic_stifte:'Stiftenden am Mikrofon über Platinen-Unterseite',
+  g3_schalter:'Schalterhebel über den Rand', g3_karte:'Karte über den Rand', g3_laenge:'Länge mit USB-C und Mikrofon',
+  g3_taster:'Taster über der Platine', akku:'Akku dick', akku_breite:'Akku breit', akku_laenge:'Akku lang'};
+const MESS = Object.fromEntries(D.mess.map(m => [m.key, m]));
+const ACRYL = {klar:{n:'Klar', c:'#d6eef5', o:.17}, satin:{n:'Satiniert', c:'#f3f6f4', o:.6, e:'#9fb1ab'},
+  rauch:{n:'Rauchgrau', c:'#394043', o:.5, e:'#1f2628', ed:'#8e9b9f'}, opal:{n:'Opal', c:'#f5f5f0', o:.92, e:'#b3bcb8', ed:'#c9d1cd'}};
+const PART = {pcb:'#1f6b40', chip:'#1d2022', xiao:'#2b3236', metal:'#b7bec2', mic:'#252a33', akku:'#cfc8b0', blue:'#2f6fd0', gold:'#c9a24a', sock:'#a3aaae', foot:'#8b9499'};
+let V = D.varianten[D.start];
+const st = {t:0, acryl:'klar', elek:true, schr:true, cut:false, step:-1, sel:[], by:'', view:'schraeg'};
+
+const box = $('#view');
+let R;
+try { R = new THREE.WebGLRenderer({antialias:true}); } catch (e) { R = null; }
+if (!R) { box.innerHTML = '<p class="nogl">Für das 3D-Modell braucht der Browser WebGL. Explosionsbild und Schnitt stehen in index.html.</p>'; }
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(30, 1, 1, 4000); cam.up.set(0, 0, 1);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x7d8f80, .8); hemi.position.set(0, 0, 1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, .7); sun.position.set(-60, -90, 140); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, .28); fill.position.set(90, 70, 40); scene.add(fill);
+const grid = new THREE.Group(); scene.add(grid);
+const root = new THREE.Group(); scene.add(root);
+const clip = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+let ctl = null, need = true, tw = null;
+if (R) {
+  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.localClippingEnabled = true; box.appendChild(R.domElement);
+  ctl = new THREE.OrbitControls(cam, R.domElement);
+  ctl.enableDamping = true; ctl.dampingFactor = .12; ctl.minDistance = 40; ctl.maxDistance = 1200;
+  ctl.addEventListener('change', () => { need = true; });
+}
+
+// Materialien
+const mGlass = new THREE.MeshPhongMaterial({transparent:true, depthWrite:false, side:THREE.DoubleSide, shininess:90, specular:0xffffff});
+const mGlassEdge = new THREE.LineBasicMaterial({transparent:true, opacity:.9});
+const mPartEdge = new THREE.LineBasicMaterial({color:0x000000, transparent:true, opacity:.28});
+const mSelEdge = new THREE.LineBasicMaterial({color:0xd3322a});
+const mSelGlass = new THREE.MeshPhongMaterial({color:0xd3322a, transparent:true, opacity:.28, depthWrite:false, side:THREE.DoubleSide});
+const partMats = {}, hiMats = {};
+const allMats = [mGlass, mGlassEdge, mPartEdge, mSelEdge, mSelGlass];
+function partMat(k) {
+  if (!partMats[k]) {
+    const metal = ['metal', 'gold', 'sock', 'foot'].includes(k);
+    partMats[k] = new THREE.MeshPhongMaterial({color:PART[k], shininess:metal ? 90 : 25, specular:metal ? 0xdddddd : 0x222222});
+    hiMats[k] = partMats[k].clone(); hiMats[k].emissive = new THREE.Color(0xd3322a); hiMats[k].emissiveIntensity = .45;
+    allMats.push(partMats[k], hiMats[k]);
+  }
+  return partMats[k];
+}
+function dark() { return document.documentElement.dataset.theme === 'dark'; }
+function paint() {
+  const a = ACRYL[st.acryl];
+  mGlass.color.set(a.c); mGlass.opacity = a.o; mGlass.depthWrite = a.o > .85; mGlass.needsUpdate = true;
+  mGlassEdge.color.set(a.e ? (dark() && a.ed ? a.ed : a.e) : css('--glassedge'));
+  const acc = css('--accent'); mSelEdge.color.set(acc); mSelGlass.color.set(acc);
+  Object.values(hiMats).forEach(m => m.emissive.set(acc));
+  scene.background = new THREE.Color(css('--mat'));
+  while (grid.children.length) grid.remove(grid.children[0]);
+  const g1 = new THREE.GridHelper(400, 40, css('--grid'), css('--grid')), g2 = new THREE.GridHelper(400, 8, css('--grid2'), css('--grid2'));
+  for (const g of [g1, g2]) { g.rotation.x = Math.PI / 2; grid.add(g); }
+  g2.position.z = .05; need = true;
+}
+
+// Geometrie: Polygone aus gehaeuse.py, senkrecht von z0 bis z1
+function geo(shape, z0, z1) {
+  const v = p => new THREE.Vector2(p[0], p[1]);
+  const shapes = shape.map(([outer, ...holes]) => {
+    const s = new THREE.Shape(outer.map(v)); s.holes = holes.map(h => new THREE.Path(h.map(v))); return s;
+  });
+  const g = new THREE.ExtrudeGeometry(shapes, {depth:Math.max(z1 - z0, .05), bevelEnabled:false, curveSegments:1});
+  g.translate(0, 0, z0); return g;
+}
+function cyl(r, z0, z1, seg, x, y) {
+  const g = new THREE.CylinderGeometry(r, r, z1 - z0, seg); g.rotateX(Math.PI / 2); g.translate(x, y, (z0 + z1) / 2); return g;
+}
+const cx = sh => { const xs = sh.flatMap(p => p[0].map(q => q[0])); return (Math.min(...xs) + Math.max(...xs)) / 2; };
+let objs = [];
+function add(info, geos, key) {
+  const o = new THREE.Group(); info.o = o; info.meshes = []; info.edges = []; info.glass = key === 'glass';
+  for (const g of geos) {
+    const m = new THREE.Mesh(g, info.glass ? mGlass : partMat(key)); m.userData.obj = info; m.userData.mat = m.material;
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), info.glass ? mGlassEdge : mPartEdge); e.userData.mat = e.material;
+    o.add(m, e); info.meshes.push(m); info.edges.push(e);
+  }
+  root.add(o); objs.push(info); return info;
+}
+function partKey(p) {
+  if (p.sub && p.name === 'Taster') return 'blue';
+  if (p.sub && p.name === 'Mikrofon') return 'gold';
+  if (p.name === 'Kartensockel') return 'sock';
+  if (p.grp === -1) return 'foot';
+  return PART[p.cls] ? p.cls : 'chip';
+}
+function build() {
+  root.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  while (root.children.length) root.remove(root.children[0]);
+  objs = []; st.sel = []; st.by = ''; hitList = [];
+  root.position.set(-V.Lo / 2, -V.Wo / 2, 0);
+  const caps = V.pieces.filter(p => p.name.startsWith('Kappe')).map(p => ({x:cx(p.prisms[0].shape), n:p.name.includes('Marke') ? 'Marke' : 'Notiz'}));
+  V.layers.forEach(L => add({kind:'lage', grp:V.groups.findIndex(g => L.n >= g.first && L.n <= g.last), d:L}, [geo(L.shape, L.z0, L.z1)], 'glass'));
+  V.parts.forEach(p => {
+    const i = add({kind:p.grp === -1 ? 'fuss' : 'teil', grp:p.grp, d:p}, [geo(p.shape, p.z0, p.z1)], partKey(p));
+    if (p.name === 'Taster' && caps.length) { const x = cx(p.shape); i.knopf = caps.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a).n; }
+  });
+  V.pieces.forEach(p => add({kind:'stueck', grp:p.grp, d:p}, p.prisms.map(q => geo(q.shape, q.z0, q.z1)), 'glass'));
+  const R3 = V.nut_af / Math.sqrt(3);
+  V.screws.forEach(([x, y]) => {
+    add({kind:'mutter', grp:0, d:{}}, [cyl(R3, V.T + .3, V.T + 2.7, 6, x, y)], 'metal');
+    add({kind:'schraube', grp:'S', d:{}}, [cyl(1.45, V.T + .3, V.H, 14, x, y), cyl(2.75, V.H, V.H + 2.2, 24, x, y)], 'metal');
+  });
+  setClip(); update(); paintSel(); detail();
+}
+
+// Explosion, Bauschritte, Sichtbarkeit
+const nG = () => V.groups.length;
+function dz(g) { return g === -1 ? -.6 * GAP * st.t : g === 'S' ? ((nG() - 1) * GAP + 16) * st.t : g * GAP * st.t; }
+const stepOf = g => g === 'S' ? nG() : g === -1 ? 0 : g;
+function update() {
+  const max = st.step < 0 ? 99 : st.step;
+  for (const i of objs) {
+    i.o.position.z = dz(i.grp);
+    let vis = stepOf(i.grp) <= max;
+    if (!st.elek && i.kind === 'teil') vis = false;
+    if (!st.schr && (i.kind === 'schraube' || i.kind === 'mutter')) vis = false;
+    i.o.visible = vis;
+  }
+  grid.position.z = -2 + dz(-1) - .3; need = true;
+}
+function bounds() {
+  const z0 = -2 + dz(-1), z1 = Math.max(V.top + dz(nG() - 1), st.schr ? V.H + 2.2 + dz('S') : 0);
+  return {c:new THREE.Vector3(0, 0, (z0 + z1) / 2), r:.5 * Math.hypot(V.Lo, V.Wo, z1 - z0)};
+}
+const VIEWS = {schraeg:[-.8, -1.15, .85], oben:[0, -.02, 1], seite:[0, -1, .1], usb:[-1, -.03, .12], mic:[1, -.03, .12]};
+function fit(anim = true) {
+  if (!R) return;
+  const {c, r} = bounds(), d = new THREE.Vector3(...VIEWS[st.view]).normalize();
+  const half = Math.min(cam.fov / 2, THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect)));
+  const dist = r / Math.sin(THREE.MathUtils.degToRad(half)) * 1.02;
+  const p = c.clone().addScaledVector(d, dist);
+  if (!anim || reduce) { cam.position.copy(p); ctl.target.copy(c); ctl.update(); need = true; return; }
+  tw = {p0:cam.position.clone(), t0:ctl.target.clone(), p1:p, t1:c, s:performance.now()};
+}
+function setClip() {
+  for (const m of allMats) { m.clippingPlanes = st.cut ? [clip] : null; m.needsUpdate = true; }
+  need = true;
+}
+
+// Auswahl und Texte
+function paintSel() {
+  for (const i of objs) {
+    const on = st.sel.includes(i);
+    i.meshes.forEach(m => { m.material = on ? (i.glass ? mSelGlass : hiMats[Object.keys(partMats).find(k => partMats[k] === m.userData.mat)]) : m.userData.mat; });
+    i.edges.forEach(e => { e.material = on ? mSelEdge : e.userData.mat; });
+  }
+  need = true;
+}
+function name(i) {
+  const d = i.d;
+  if (i.kind === 'lage') return `Lage ${d.n} · ${d.name}`;
+  if (i.kind === 'schraube') return `Schraube ${V.screw}`;
+  if (i.kind === 'mutter') return 'Mutter M3';
+  if (i.kind === 'fuss') return 'Blitzschuh-Fuss (vorhanden)';
+  if (d.sub && d.name === 'Taster') return 'Tasterknopf';
+  if (d.sub && d.name === 'Mikrofon') return 'Stiftenden oben am Mikrofon';
+  if (d.name === 'Taster' && i.knopf) return `Taster ${i.knopf}`;
+  return d.name;
+}
+const I = () => V.info;
+function text(i) {
+  const d = i.d, n = d.name || '';
+  if (i.kind === 'lage') {
+    const t = {'Boden':'1 mm kleiner als die anderen Lagen, dadurch eine weiche, gestufte Kante. Loch für die Schraube des Blitzschuh-Fusses.',
+      'Zwischenboden, Muttern':'Sechskant-Taschen für die vier Muttern M3 und Platz für den Schraubenkopf des Fusses.',
+      'Akkufach':I().akku, 'Platinenauflage':'Die Platine liegt auf 1.5 mm Rand. Aussparungen für den Kartensockel unten und das Akkukabel.',
+      'Platinenrahmen':I().schalter, 'Rahmen mit Haltekante':'Eine Zunge drückt die Platine an der Kartenseite nach unten.',
+      'Rahmen':'Hält Platz frei für XIAO, Taster und Mikrofon.', 'Deckel':`${I().mic} ${I().led} Zwei Schlitze für die Stössel.`}[n] || '';
+    return t + (V.usb_lagen.includes(d.n) ? ' ' + I().usb : '');
+  }
+  if (i.kind === 'schraube') return `Vier Stück, von oben durch alle Lagen bis in die Mutter in Lage 2. Länge aus der Gehäusehöhe: ${V.H} mm minus Boden.`;
+  if (i.kind === 'mutter') return 'Liegt in der Sechskant-Tasche von Lage 2, wird beim Kleben der Wanne eingelegt.';
+  if (i.kind === 'fuss') return 'Der vorhandene Fuss für den Kamera-Blitzschuh, mit einer Schraube M4 durch den Boden. Ihr Kopf liegt in Lage 2.';
+  if (i.kind === 'stueck') return n === 'Stössel' ? I().stoessel : 'Aus Acryl, wird oben auf den Stössel geklebt. Kreis = Marke setzen, Dreieck = Sprachnotiz.';
+  if (d.sub && n === 'Taster') return 'Der Knopf, auf dem der Stössel steht.';
+  if (d.sub && n === 'Mikrofon') return 'Die höchste Stelle der Elektronik. Abgezwickt wird das Gehäuse eine Lage (3 mm) niedriger: oben bei «Stiftenden» umschalten.';
+  return ({'Akku 1000 mAh':`LiPo 503450, liegt unter der Platine im Akkufach (Lage 3 und 4). ${I().akku}`, 'Platine 61 × 22':'Platine v4. Liegt auf Lage 5, die Haltekante in Lage 7 drückt sie nach unten.',
+    'Kartensockel':'microSD-Sockel unter der Platine. Die Karte steht etwa 2 mm über den Rand, Lage 5 hat dort eine Aussparung.',
+    'Stiftleiste':'Das XIAO steht auf Stiftleisten, nicht flach auf der Platine.', 'XIAO':'Der Rechner mit USB-C, sitzt auf den Stiftleisten.',
+    'USB-C':I().usb, 'Taster':'Wird über einen Stössel aus Acryl durch den Deckel gedrückt.', 'Schalter':I().schalter,
+    'Buchsenleiste':'Zwei Buchsenleisten tragen das Mikrofon.', 'Mikrofon':I().mic})[n] || '';
+}
+const MESSOF = {'Akku 1000 mAh':['akku_breite', 'akku', 'akku_laenge'], 'Platine 61 × 22':['g3_dicke', 'g3_laenge'], 'Kartensockel':['g3_sd', 'g3_karte'], 'USB-C':['g3_usb'], 'XIAO':['g3_usb'],
+  'Taster':['g3_taster'], 'Schalter':['g3_schalter'], 'Mikrofon':['g3_mic', 'g3_mic_stifte']};
+const massLi = k => { const m = MESS[k]; if (!m) return ''; return `<li><span>${esc(MESSNAME[k] || k)}</span><b>${m.wert} mm</b><span class="tag ${m.gemessen ? 'ok' : 'est'}">${m.gemessen ? 'gemessen' : 'geschätzt'}</span>${m.gemessen ? '' : `<small>${esc(m.text)}</small>`}</li>`; };
+let hitList = [], hitIdx = 0, lastXY = null;
+function detail() {
+  const el = $('#detail');
+  if (st.by === 'step') {
+    const G = V.groups[st.step];
+    el.innerHTML = G ? `<h2>Schritt ${st.step + 1} von ${nG() + 1}</h2><h3>${esc(G.name)}</h3><p class="meta">Lage ${G.first} bis ${G.last} · ${esc(G.glue)}</p><p>${esc(G.inside)}.</p>`
+      : `<h2>Schritt ${nG() + 1} von ${nG() + 1}</h2><h3>Verschrauben</h3><p class="meta">4 × ${esc(V.screw)}</p><p>Die Gruppen aufeinanderlegen und von oben verschrauben. Die Muttern liegen schon in Lage 2.</p>`;
+    return;
+  }
+  const i = st.sel[0];
+  if (!i) { el.innerHTML = `<h2>Auswahl</h2><p class="empty">Eine Lage oder ein Bauteil im Modell anklicken. Mit dem Regler unten zieht sich das Gehäuse in seine vier Gruppen auseinander.</p>`; return; }
+  const d = i.d, g = typeof i.grp === 'number' && i.grp >= 0 ? V.groups[i.grp] : null;
+  let meta = '';
+  if (i.kind === 'lage') meta = `${d.z0}–${d.z1} mm über dem Boden · Acryl ${V.T} mm${g ? ` · Gruppe ${esc(g.name)}, verklebt` : ''}${d.stuecke > 1 ? ` · ${d.stuecke} Stücke` : ''}`;
+  else if (d.z0 !== undefined) meta = `${d.z0}–${d.z1} mm über dem Boden`;
+  const keys = (i.kind === 'teil' && !d.sub) ? (MESSOF[d.name] || []) : (d.sub && d.name === 'Mikrofon' ? ['g3_mic_stifte'] : d.sub && d.name === 'Taster' ? ['g3_taster'] : []);
+  el.innerHTML = `<h2>Auswahl</h2><h3>${esc(name(i))}</h3>${meta ? `<p class="meta">${meta}</p>` : ''}<p>${esc(text(i))}</p>`
+    + (keys.length ? `<ul class="mass">${keys.map(massLi).join('')}</ul>` : '')
+    + (hitList.length > 1 ? `<p class="more">Nochmals an dieselbe Stelle klicken: Teil dahinter (${hitIdx + 1} von ${hitList.length})</p>` : '');
+}
+function hits(ev) {
+  const r = R.domElement.getBoundingClientRect(), ray = new THREE.Raycaster();
+  ray.setFromCamera(new THREE.Vector2((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1), cam);
+  const out = [];
+  for (const h of ray.intersectObjects(objs.filter(i => i.o.visible).flatMap(i => i.meshes), false)) {
+    if (st.cut && h.point.y < 0) continue;
+    const i = h.object.userData.obj; if (!out.includes(i)) out.push(i);
+  }
+  return out;
+}
+
+// Seitenleiste aufbauen
+function figs() {
+  $('#figs').innerHTML = [['Aussenmass', `${V.Lo} × ${V.Wo} × ${V.H} mm`], ['Mit Tasterkappen', `${V.top} mm hoch`], ['Lagen', `${V.lagen} × ${V.T} mm`], ['Schrauben', `4 × ${V.screw}`]]
+    .map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+}
+function steps() {
+  $('#steps').innerHTML = V.groups.map((g, k) => [k, g.name, `Lage ${g.first}–${g.last}`]).concat([[nG(), 'Verschrauben', `4 × ${V.screw}`]])
+    .map(([k, a, b]) => `<li><button type="button" data-s="${k}" aria-pressed="${st.step === k}"><b>${k + 1}</b><span>${esc(a)}<small>${esc(b)}</small></span></button></li>`).join('')
+    + `<li><button type="button" data-s="-1" aria-pressed="${st.step < 0}"><b>✓</b><span>Alles zeigen<small>fertiges Gehäuse</small></span></button></li>`;
+}
+function side() {
+  $('#acryl').innerHTML = Object.entries(ACRYL).map(([k, a]) => `<button type="button" data-a="${k}" aria-pressed="${st.acryl === k}">${a.n}</button>`).join('');
+  const L = D.varianten.lassen, K = D.varianten.gekuerzt;
+  $('#vari').innerHTML = `<button type="button" data-k="lassen" aria-pressed="${V === L}">lassen · ${L.H} mm</button><button type="button" data-k="gekuerzt" aria-pressed="${V === K}">abzwicken · ${K.H} mm</button>`;
+  const est = D.mess.filter(m => !m.gemessen).map(m => m.key);
+  $('#est').innerHTML = est.map(massLi).join('') + `<li><span>Stiftenden am Mikrofon abzwicken?</span><b>${L.H} / ${K.H} mm</b><span class="tag est">offen</span><small>Mit Stiftenden ${L.lagen} Lagen, abgezwickt ${K.lagen}. Oben unter «Darstellung» umschalten.</small></li>`;
+  $('#ok').innerHTML = D.mess.filter(m => m.gemessen).map(m => massLi(m.key)).join('');
+  const N = V.info, keys = [['USB-C', 'usb'], ['Schalter', 'schalter'], ['LED', 'led'], ['Mikrofon', 'mic'], ['Akku', 'akku'], ['Knöpfe', 'stoessel']];
+  $('#notes').innerHTML = keys.filter(([, k]) => N[k]).map(([a, k]) => `<p><b>${a}:</b> ${esc(N[k])}</p>`).join('')
+    + (V.warn.length ? `<p><b>Warnung:</b> ${V.warn.map(esc).join(' ')}</p>` : '');
+  figs(); steps();
+}
+
+// Bedienung
+$('#boom').addEventListener('input', e => {
+  const before = bounds().c.z; st.t = e.target.value / 100; update();
+  if (ctl) { const dzc = bounds().c.z - before; cam.position.z += dzc; ctl.target.z += dzc; ctl.update(); }
+});
+document.querySelector('.views').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  st.view = b.dataset.v; document.querySelectorAll('.views button').forEach(x => x.setAttribute('aria-pressed', x === b)); fit();
+});
+$('#acryl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.acryl = b.dataset.a; side(); paint(); });
+$('#vari').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; V = D.varianten[b.dataset.k]; side(); build(); fit(); });
+$('#elek').addEventListener('change', e => { st.elek = e.target.checked; update(); });
+$('#schr').addEventListener('change', e => { st.schr = e.target.checked; update(); });
+$('#cut').addEventListener('change', e => { st.cut = e.target.checked; setClip(); });
+$('#steps').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  st.step = +b.dataset.s; hitList = []; st.by = st.step < 0 ? '' : 'step';
+  st.sel = st.step < 0 ? [] : objs.filter(i => stepOf(i.grp) === st.step && (i.kind !== 'teil'));
+  if (st.step >= 0 && st.t < .6) { st.t = .6; $('#boom').value = 60; }
+  steps(); update(); paintSel(); detail(); fit();
+});
+$('#theme').addEventListener('click', () => {
+  const t = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('tm-gehaeuse-3d-theme', t); } catch (e) {}
+});
+new MutationObserver(() => { $('#theme').textContent = dark() ? 'Hell' : 'Dunkel'; paint(); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+if (R) {
+  const cv = R.domElement, tip = $('#tip');
+  let down = null, hov = false;
+  cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    const same = lastXY && Math.hypot(e.clientX - lastXY[0], e.clientY - lastXY[1]) < 6;
+    const h = hits(e); lastXY = [e.clientX, e.clientY];
+    if (same && h.length && hitList.length === h.length && h.every((x, k) => x === hitList[k])) hitIdx = (hitIdx + 1) % h.length;
+    else { hitList = h; hitIdx = 0; }
+    st.by = 'click'; st.sel = hitList.length ? [hitList[hitIdx]] : []; paintSel(); detail();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || e.buttons || hov) return; hov = true;
+    requestAnimationFrame(() => {
+      hov = false; const h = hits(e), r = box.getBoundingClientRect();
+      tip.style.opacity = h.length ? 1 : 0; cv.style.cursor = h.length ? 'pointer' : 'grab';
+      if (h.length) { tip.textContent = name(h[0]); tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; }
+    });
+  });
+  cv.addEventListener('pointerleave', () => { tip.style.opacity = 0; });
+  new ResizeObserver(() => {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); need = true;
+  }).observe(box);
+  const loop = now => {
+    requestAnimationFrame(loop);
+    let moved = ctl.update();
+    if (tw) { let k = Math.min(1, (now - tw.s) / 550); k = 1 - (1 - k) ** 3; cam.position.lerpVectors(tw.p0, tw.p1, k); ctl.target.lerpVectors(tw.t0, tw.t1, k); if (k >= 1) tw = null; moved = true; }
+    if (moved || need) { R.render(scene, cam); need = false; }
+  };
+  requestAnimationFrame(loop);
+}
+try { const t = localStorage.getItem('tm-gehaeuse-3d-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+$('#theme').textContent = dark() ? 'Hell' : 'Dunkel';
+side(); paint(); build();
+if (R) { const w = box.clientWidth, h = box.clientHeight; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); fit(false); }
+})();
+</script>
+</body></html>
