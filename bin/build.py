@@ -35,6 +35,10 @@ padding:8px 11px;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.25)">← Tak
 def oeffentlich(html):
     for a, b in ERSETZEN:
         html = html.replace(a, b)
+    # keine Preise auf der öffentlichen Seite (Stückliste, Summen, Text)
+    html = re.sub(r"pr:'(?!gleich)[^']*'", "pr:''", html)
+    html = re.sub(r"SUM=\{[^;]*\};", lambda m: re.sub(r"\['[^']*','[^']*'\]", "['','']", m.group(0)), html)
+    html = html.replace("(ESP32, Mikrofon, SD, 25.70)", "(ESP32, Mikrofon, SD)").replace("5 Stück, ca. 15 bis 25 CHF mit Versand, ", "5 Stück, ")
     return html
 
 

@@ -278,50 +278,50 @@ NETS.druck=Object.assign({},NETS.final,{
 
 const PARTS={
   steck:[
-    {id:'xiao',no:1,name:'XIAO ESP32-S3',pr:'11.90',facts:[['Aufgabe','nimmt auf, zählt Samples, schreibt auf die Karte'],['Lage','Spalte 2 bis 8, Reihen C und G, USB-C zeigt nach links'],['Prüfen','die kleine runde Antennenbuchse liegt dann unten rechts'],['Stifte','zwei 7er-Leisten lagen bei, heute nur aufgesteckt, nicht gelötet'],['Frei','D2']]},
-    {id:'mic',no:2,name:'I2S-Mikrofon',pr:'8.90',facts:[['Typ','DFRobot SEN0327 laut Etikett, rund, ca. 14 mm'],['Stifte','schon angelötet, 2 × 3'],['Pins','GND, VDD, SD und L/R, WS, SCK'],['Lage','über der Mittelrille, Spalte 11 bis 13, Reihen E und F, Schrift nach oben'],['Spannung','3.3 V, nie 5 V']]},
-    {id:'sd',no:3,name:'Micro-SD-Modul',pr:'4.90',facts:[['Lage','hochkant in Reihe B, CS in Spalte 16 bis GND in Spalte 21'],['Richtung','Kartenschlitz zeigt zur oberen Schiene. Zeigt er zu euch, ist die Reihenfolge gespiegelt (Fehler in der Zeichnung bis 16.11. abends)'],['Spannung','VCC 5 V. Auf dem Modul sitzen ein 3.3-V-Regler (1117) und ein Pegelwandler (74LVC125A), Foto 16.11.'],['MISO','kommt deshalb mit höchstens 3.3 V zurück'],['Karte','FAT32, höchstens 32 GB']]},
-    {id:'k1',no:4,name:'Knopf 1, Marke',pr:'vorhanden',facts:[['Pin','D0 mit internem Pull-up'],['Beine','über der Mittelrille, Spalte 23 und 25'],['Benutzt','F23 zu D0, E25 zu GND (diagonal)'],['Datei','schreibt Sample und M in marks.csv']]},
-    {id:'k2',no:5,name:'Knopf 2, Notiz',pr:'vorhanden',facts:[['Pin','D1 mit internem Pull-up'],['Beine','über der Mittelrille, Spalte 26 und 28'],['Benutzt','F26 zu D1, E28 zu GND (diagonal)'],['Bedienung','halten = Notiz läuft'],['Datei','schreibt N+ und N− in marks.csv']]},
-    {id:'led',no:6,name:'LED + Widerstand',pr:'vorhanden',facts:[['Widerstand','von I6 nach I10, 220 bis 1 kΩ'],['LED','langes Bein J10, kurzes Bein in die blaue Schiene unten'],['Blitz','alle 2 s = Aufnahme läuft'],['An','während Notiz, kurz nach Marke'],['Schnell','Fehler, Karte oder Mikrofon']]},
-    {id:'stift',no:7,name:'Stiftleisten 2 × 7',pr:'dabei',facts:[['Heute','lange Seite ins Steckbrett, XIAO obendrauf'],['Später','anlöten, dann wackelt nichts mehr'],['Reserve','1 × 40 aus der Tüte']]},
-    {id:'board',no:8,name:'Steckbrett 830',pr:'vorhanden',facts:[['Gezeichnet','nur linke Hälfte, Spalte 0 bis 30'],['Schiene oben','aussen rot = 3V3, innen blau = GND'],['Schiene unten','aussen blau = GND, innen rot bleibt leer'],['Mitte','Schienen bei 30 unterbrochen, darum alles links davon'],['Zahlen','nur die oben gelten, die unten sind für das umgedrehte Brett']]},
-    {id:'usb',no:9,name:'USB-C-Kabel',pr:'vorhanden',facts:[['Strom','Mac oder Powerbank'],['Muss','Datenkabel, sonst geht das Aufspielen nicht'],['Beim Stecken','abziehen']]}
+    {id:'xiao',no:1,name:'ESP32-S3 (Seeed XIAO)',pr:'',facts:[['Aufgabe','nimmt auf, zählt Samples, schreibt auf die Karte'],['Lage','Spalte 2 bis 8, Reihen C und G, USB-C zeigt nach links'],['Prüfen','die kleine runde Antennenbuchse liegt dann unten rechts'],['Stifte','zwei 7er-Leisten lagen bei, heute nur aufgesteckt, nicht gelötet'],['Frei','D2']]},
+    {id:'mic',no:2,name:'I2S-Mikrofon',pr:'',facts:[['Typ','DFRobot SEN0327 laut Etikett, rund, ca. 14 mm'],['Stifte','schon angelötet, 2 × 3'],['Pins','GND, VDD, SD und L/R, WS, SCK'],['Lage','über der Mittelrille, Spalte 11 bis 13, Reihen E und F, Schrift nach oben'],['Spannung','3.3 V, nie 5 V']]},
+    {id:'sd',no:3,name:'Micro-SD-Modul',pr:'',facts:[['Lage','hochkant in Reihe B, CS in Spalte 16 bis GND in Spalte 21'],['Richtung','Kartenschlitz zeigt zur oberen Schiene. Zeigt er zu euch, ist die Reihenfolge gespiegelt (Fehler in der Zeichnung bis 16.11. abends)'],['Spannung','VCC 5 V. Auf dem Modul sitzen ein 3.3-V-Regler (1117) und ein Pegelwandler (74LVC125A), Foto 16.11.'],['MISO','kommt deshalb mit höchstens 3.3 V zurück'],['Karte','FAT32, höchstens 32 GB']]},
+    {id:'k1',no:4,name:'Knopf 1, Marke',pr:'',facts:[['Pin','D0 mit internem Pull-up'],['Beine','über der Mittelrille, Spalte 23 und 25'],['Benutzt','F23 zu D0, E25 zu GND (diagonal)'],['Datei','schreibt Sample und M in marks.csv']]},
+    {id:'k2',no:5,name:'Knopf 2, Notiz',pr:'',facts:[['Pin','D1 mit internem Pull-up'],['Beine','über der Mittelrille, Spalte 26 und 28'],['Benutzt','F26 zu D1, E28 zu GND (diagonal)'],['Bedienung','halten = Notiz läuft'],['Datei','schreibt N+ und N− in marks.csv']]},
+    {id:'led',no:6,name:'LED + Widerstand',pr:'',facts:[['Widerstand','von I6 nach I10, 220 bis 1 kΩ'],['LED','langes Bein J10, kurzes Bein in die blaue Schiene unten'],['Blitz','alle 2 s = Aufnahme läuft'],['An','während Notiz, kurz nach Marke'],['Schnell','Fehler, Karte oder Mikrofon']]},
+    {id:'stift',no:7,name:'Stiftleisten 2 × 7',pr:'',facts:[['Heute','lange Seite ins Steckbrett, ESP32 obendrauf'],['Später','anlöten, dann wackelt nichts mehr'],['Reserve','1 × 40 aus der Tüte']]},
+    {id:'board',no:8,name:'Steckbrett 830',pr:'',facts:[['Gezeichnet','nur linke Hälfte, Spalte 0 bis 30'],['Schiene oben','aussen rot = 3V3, innen blau = GND'],['Schiene unten','aussen blau = GND, innen rot bleibt leer'],['Mitte','Schienen bei 30 unterbrochen, darum alles links davon'],['Zahlen','nur die oben gelten, die unten sind für das umgedrehte Brett']]},
+    {id:'usb',no:9,name:'USB-C-Kabel',pr:'',facts:[['Strom','Mac oder Powerbank'],['Muss','Datenkabel, sonst geht das Aufspielen nicht'],['Beim Stecken','abziehen']]}
   ],
   druck:[
-    {id:'xiao',no:1,name:'XIAO ESP32-S3',pr:'11.90',facts:[['Montage','auf Stiftleiste im Lochraster'],['USB-C','Laden und Aufspielen, zeigt nach hinten'],['BAT','Akku auf die Pads unten löten']]},
-    {id:'mic',no:2,name:'I2S-Mikrofon',pr:'8.90',facts:[['Lage','im Deckel vorne, unter dem Loch'],['Anschluss','6 Drähte zum XIAO'],['Warum','Position lässt sich mit einem neuen Deckel testen']]},
-    {id:'sd',no:3,name:'Micro-SD-Modul',pr:'4.90',facts:[['Lage','flach auf dem Lochraster'],['Grösse','50 × 23.5 × 7 mm laut Shop'],['Spannung','3V3, auf Akku gibt der 5V-Pin nichts'],['Karte','Deckel auf zum Wechseln']]},
-    {id:'k1',no:4,name:'Knopf ○, Marke',pr:'vorhanden',facts:[['Taster','6 × 6 mm'],['Kappe','Kreis, gedruckt'],['Bedientest','ohne Hinschauen, Fehlgriffe zählen']]},
-    {id:'k2',no:5,name:'Knopf △, Notiz',pr:'vorhanden',facts:[['Taster','6 × 6 mm'],['Kappe','Dreieck, gedruckt, Spitze nach vorne'],['Bedientest','ohne Hinschauen, Fehlgriffe zählen']]},
-    {id:'led',no:6,name:'LED + 330 Ω',pr:'vorhanden',facts:[['Lage','auf dem Knopfstreifen, Loch im Deckel'],['Pin','D4']]},
-    {id:'sw',no:7,name:'Schiebeschalter',pr:'ca. 1',facts:[['Aufgabe','trennt den Akku'],['Lage','Rand des Lochrasters, Schlitz in der Schale']]},
-    {id:'akku',no:8,name:'LiPo 602050',pr:'ca. 10',facts:[['Masse','50 × 20 × 6 mm'],['Kapazität','ca. 600 mAh, 3.7 V'],['Laufzeit','ca. 8 h bei geschätzt 65 mA'],['Muss','mit Schutzschaltung'],['Anschluss','auf die BAT-Pads des XIAO']]},
-    {id:'perf',no:9,name:'Lochraster, zugeschnitten',pr:'ca. 3',facts:[['Masse','ca. 83 × 34 mm'],['Trägt','XIAO, SD-Modul, Schalter'],['Drähte','auf der Unterseite gelötet, 3 mm Platz zum Akku'],['Warum','keine Platine nötig, schnell änderbar']]},
-    {id:'strip',no:10,name:'Knopfstreifen',pr:'Rest Lochraster',facts:[['Aufgabe','trägt Taster und LED, im Deckel verschraubt'],['Knopfabstand','18 mm, Startwert'],['Anschluss','4 Drähte zum XIAO']]},
-    {id:'lid',no:11,name:'Deckel',pr:'Filament',facts:[['Trägt','Knopfstreifen, Mikrofon'],['Warum','neuer Deckel = neue Knopflage, die Elektronik bleibt'],['Befestigung','4 Schrauben seitlich'],['Druck','zu Hause, auch unter der Woche']]},
-    {id:'case',no:12,name:'Unterschale',pr:'Filament',facts:[['Innen','Akku unten, Lochraster darüber'],['Hinten','Loch für USB-C'],['Seite','Schlitz für den Schalter'],['Aussen','ca. 90 × 40 × 28 mm mit Deckel'],['Wand','2 mm']]},
-    {id:'foot',no:13,name:'Blitzschuh-Fuss',pr:'vorhanden',facts:[['Befestigung','M4, austauschbar'],['Idee','Kerngehäuse plus wechselbare Halterungen']]}
+    {id:'xiao',no:1,name:'ESP32-S3 (Seeed XIAO)',pr:'',facts:[['Montage','auf Stiftleiste im Lochraster'],['USB-C','Laden und Aufspielen, zeigt nach hinten'],['BAT','Akku auf die Pads unten löten']]},
+    {id:'mic',no:2,name:'I2S-Mikrofon',pr:'',facts:[['Lage','im Deckel vorne, unter dem Loch'],['Anschluss','6 Drähte zum ESP32'],['Warum','Position lässt sich mit einem neuen Deckel testen']]},
+    {id:'sd',no:3,name:'Micro-SD-Modul',pr:'',facts:[['Lage','flach auf dem Lochraster'],['Grösse','50 × 23.5 × 7 mm laut Shop'],['Spannung','3V3, auf Akku gibt der 5V-Pin nichts'],['Karte','Deckel auf zum Wechseln']]},
+    {id:'k1',no:4,name:'Knopf ○, Marke',pr:'',facts:[['Taster','6 × 6 mm'],['Kappe','Kreis, gedruckt'],['Bedientest','ohne Hinschauen, Fehlgriffe zählen']]},
+    {id:'k2',no:5,name:'Knopf △, Notiz',pr:'',facts:[['Taster','6 × 6 mm'],['Kappe','Dreieck, gedruckt, Spitze nach vorne'],['Bedientest','ohne Hinschauen, Fehlgriffe zählen']]},
+    {id:'led',no:6,name:'LED + 330 Ω',pr:'',facts:[['Lage','auf dem Knopfstreifen, Loch im Deckel'],['Pin','D4']]},
+    {id:'sw',no:7,name:'Schiebeschalter',pr:'',facts:[['Aufgabe','trennt den Akku'],['Lage','Rand des Lochrasters, Schlitz in der Schale']]},
+    {id:'akku',no:8,name:'LiPo 602050',pr:'',facts:[['Masse','50 × 20 × 6 mm'],['Kapazität','ca. 600 mAh, 3.7 V'],['Laufzeit','ca. 8 h bei geschätzt 65 mA'],['Muss','mit Schutzschaltung'],['Anschluss','auf die BAT-Pads des ESP32']]},
+    {id:'perf',no:9,name:'Lochraster, zugeschnitten',pr:'',facts:[['Masse','ca. 83 × 34 mm'],['Trägt','ESP32, SD-Modul, Schalter'],['Drähte','auf der Unterseite gelötet, 3 mm Platz zum Akku'],['Warum','keine Platine nötig, schnell änderbar']]},
+    {id:'strip',no:10,name:'Knopfstreifen',pr:'',facts:[['Aufgabe','trägt Taster und LED, im Deckel verschraubt'],['Knopfabstand','18 mm, Startwert'],['Anschluss','4 Drähte zum ESP32']]},
+    {id:'lid',no:11,name:'Deckel',pr:'',facts:[['Trägt','Knopfstreifen, Mikrofon'],['Warum','neuer Deckel = neue Knopflage, die Elektronik bleibt'],['Befestigung','4 Schrauben seitlich'],['Druck','zu Hause, auch unter der Woche']]},
+    {id:'case',no:12,name:'Unterschale',pr:'',facts:[['Innen','Akku unten, Lochraster darüber'],['Hinten','Loch für USB-C'],['Seite','Schlitz für den Schalter'],['Aussen','ca. 90 × 40 × 28 mm mit Deckel'],['Wand','2 mm']]},
+    {id:'foot',no:13,name:'Blitzschuh-Fuss',pr:'',facts:[['Befestigung','M4, austauschbar'],['Idee','Kerngehäuse plus wechselbare Halterungen']]}
   ],
   final:[
-    {id:'xiao',no:1,name:'XIAO ESP32-S3',pr:'gleich',facts:[['Montage','flach auf die Platine gelötet'],['USB-C','Laden und Daten, zeigt nach hinten'],['BAT','Pads auf der Unterseite, Löcher in der Platine'],['Funk','aus, spart Strom']]},
+    {id:'xiao',no:1,name:'ESP32-S3 (Seeed XIAO)',pr:'gleich',facts:[['Montage','flach auf die Platine gelötet'],['USB-C','Laden und Daten, zeigt nach hinten'],['BAT','Pads auf der Unterseite, Löcher in der Platine'],['Funk','aus, spart Strom']]},
     {id:'mic',no:2,name:'I2S-Mikrofon',pr:'gleich',facts:[['Warum','gleiches Modul wie auf dem Steckbrett, keine neue Unbekannte'],['Lage','vorne, Loch im Deckel'],['Richtung','rundum, nimmt Set und Sprachnotiz auf']]},
-    {id:'sd',no:3,name:'microSD-Sockel',pr:'ca. 2',facts:[['Lage','Unterseite, damit oben Platz für die Knöpfe bleibt'],['Öffnung','zur Seite, Schlitz im Gehäuse bleibt möglich'],['Dazu','3 × 10 kΩ auf CS, DAT1, DAT2']]},
-    {id:'k1',no:4,name:'Knopf ○, Marke',pr:'ca. 1',facts:[['Taster','6 × 6 mm'],['Kappe','Kreis, Ø 10.4 mm, gedruckt'],['Abstand','16 mm zum Dreieck'],['Prüfung','Bedientest ohne Hinschauen']]},
-    {id:'k2',no:5,name:'Knopf △, Notiz',pr:'ca. 1',facts:[['Taster','6 × 6 mm'],['Kappe','Dreieck, Spitze nach vorne'],['Abstand','16 mm zum Kreis']]},
-    {id:'led',no:6,name:'LED + R1',pr:'ca. 0.50',facts:[['Bauform','0805 unter einem Loch im Deckel'],['Pin','D4 wie auf dem Steckbrett']]},
-    {id:'sw',no:7,name:'Schiebeschalter',pr:'ca. 1',facts:[['Aufgabe','trennt den Akku'],['Lage','Seite, 8.6 × 3.7 mm'],['Ein','Aufnahme startet sofort']]},
-    {id:'akku',no:8,name:'LiPo 602050',pr:'ca. 10',facts:[['Masse','50 × 20 × 6 mm'],['Kapazität','ca. 600 mAh, 3.7 V'],['Laufzeit','ca. 8 h bei geschätzt 65 mA'],['Muss','mit Schutzschaltung'],['Anschluss','zwei Lötpads an der Platine']]},
-    {id:'pcb',no:9,name:'Platine',pr:'15 bis 25',facts:[['Masse','61 × 22 × 1 mm, 2 Lagen'],['Menge','5 Stück inkl. Versand'],['C1','100 µF Keramik statt 470 µF Elko, der wäre zu hoch'],['Unterseite','Massefläche']]},
-    {id:'lid',no:10,name:'Deckel',pr:'Filament',facts:[['Material','Druck, Alu nur wenn die Werkstatt es fräst'],['Löcher','Kreis, Dreieck, LED, Mikrofon'],['Hinten','USB-C']]},
-    {id:'case',no:11,name:'Unterschale',pr:'Filament',facts:[['Boden','2.2 mm, darin die Schraube'],['Wand','1.3 mm'],['Aussen','64 × 25 × 16.5 mm mit Deckel']]},
-    {id:'foot',no:12,name:'Blitzschuh-Fuss',pr:'vorhanden',facts:[['Norm','18.6 × 18 × 2 mm'],['Material','Metall, nicht gedruckt'],['Befestigung','M4, Senkkopf von innen']]}
+    {id:'sd',no:3,name:'microSD-Sockel',pr:'',facts:[['Lage','Unterseite, damit oben Platz für die Knöpfe bleibt'],['Öffnung','zur Seite, Schlitz im Gehäuse bleibt möglich'],['Dazu','3 × 10 kΩ auf CS, DAT1, DAT2']]},
+    {id:'k1',no:4,name:'Knopf ○, Marke',pr:'',facts:[['Taster','6 × 6 mm'],['Kappe','Kreis, Ø 10.4 mm, gedruckt'],['Abstand','16 mm zum Dreieck'],['Prüfung','Bedientest ohne Hinschauen']]},
+    {id:'k2',no:5,name:'Knopf △, Notiz',pr:'',facts:[['Taster','6 × 6 mm'],['Kappe','Dreieck, Spitze nach vorne'],['Abstand','16 mm zum Kreis']]},
+    {id:'led',no:6,name:'LED + R1',pr:'',facts:[['Bauform','0805 unter einem Loch im Deckel'],['Pin','D4 wie auf dem Steckbrett']]},
+    {id:'sw',no:7,name:'Schiebeschalter',pr:'',facts:[['Aufgabe','trennt den Akku'],['Lage','Seite, 8.6 × 3.7 mm'],['Ein','Aufnahme startet sofort']]},
+    {id:'akku',no:8,name:'LiPo 602050',pr:'',facts:[['Masse','50 × 20 × 6 mm'],['Kapazität','ca. 600 mAh, 3.7 V'],['Laufzeit','ca. 8 h bei geschätzt 65 mA'],['Muss','mit Schutzschaltung'],['Anschluss','zwei Lötpads an der Platine']]},
+    {id:'pcb',no:9,name:'Platine',pr:'',facts:[['Masse','61 × 22 × 1 mm, 2 Lagen'],['Menge','5 Stück inkl. Versand'],['C1','100 µF Keramik statt 470 µF Elko, der wäre zu hoch'],['Unterseite','Massefläche']]},
+    {id:'lid',no:10,name:'Deckel',pr:'',facts:[['Material','Druck, Alu nur wenn die Werkstatt es fräst'],['Löcher','Kreis, Dreieck, LED, Mikrofon'],['Hinten','USB-C']]},
+    {id:'case',no:11,name:'Unterschale',pr:'',facts:[['Boden','2.2 mm, darin die Schraube'],['Wand','1.3 mm'],['Aussen','64 × 25 × 16.5 mm mit Deckel']]},
+    {id:'foot',no:12,name:'Blitzschuh-Fuss',pr:'',facts:[['Norm','18.6 × 18 × 2 mm'],['Material','Metall, nicht gedruckt'],['Befestigung','M4, Senkkopf von innen']]}
   ]
 };
 const STECK=[
   ['part:usb','USB-Kabel ab, solange du steckst'],
   ['part:stift','Stiftleisten mit der langen Seite in C2 bis C8 und G2 bis G8'],
-  ['part:xiao','XIAO obendrauf, USB-C zeigt nach links, Antennenbuchse unten rechts'],
+  ['part:xiao','ESP32 obendrauf, USB-C zeigt nach links, Antennenbuchse unten rechts'],
   ['part:sd','SD-Modul hochkant in B16 bis B21, Kartenschlitz zeigt nach hinten zur oberen Schiene: CS in 16, GND in 21'],
   ['part:mic','Mikrofon über die Mittelrille, Schrift lesbar nach oben: GND VDD SD in E11 E12 E13, L/R WS SCK in F11 F12 F13'],
   ['part:k1','Knopf 1 über die Mittelrille, Beine in Spalte 23 und 25'],
@@ -349,13 +349,13 @@ const STECK=[
   ['net:ngnd','A28 zur blauen Schiene oben (Knopf 2)','rot'],
   ['part:sd','microSD-Karte rein, dann USB-C an den Mac']
 ];
-const SUM={steck:['Bestellt, laut Notiz mit Versand','34.60'],druck:['Neu dazu, mit zweitem Satz','ca. 40'],final:['PV-Budget ganzes Projekt','75 bis 115']};
+const SUM={steck:['',''],druck:['',''],final:['','']};
 const WARN={
   steck:[
     'Farbe in der Steckliste = euer echtes Kabel. Ohne Farbe ist sie noch nicht bestätigt, die Zeichnung zeigt dann die Funktionsfarbe.',
     'Mikrofon nur an 3V3 (rote Schiene oben), nie an 5 V. 5 V gibt es nur auf dem einen Kabel A2 nach A20.',
     'Der Mikrofon-Pin SD heisst Serial Data. Er hat nichts mit der SD-Karte zu tun.',
-    'XIAO ist nur aufgesteckt, nicht gelötet. Spinnt etwas, zuerst aufs Board drücken. Die Lückenmessung über 30 Minuten zählt erst mit gelöteten Stiften.',
+    'ESP32 ist nur aufgesteckt, nicht gelötet. Spinnt etwas, zuerst aufs Board drücken. Die Lückenmessung über 30 Minuten zählt erst mit gelöteten Stiften.',
     'Schienen sind bei Spalte 30 unterbrochen. Alles links davon stecken.',
     'Zahlen nur oben ablesen. Die Zahlen unten auf dem Brett laufen rückwärts.',
     'Knöpfe: diagonale Beine nehmen, dann stimmt es sicher.',
@@ -363,14 +363,14 @@ const WARN={
   ],
   druck:[
     'Auf Akku hat der 5V-Pin keine Spannung. Das SD-Modul aus Gen 1 hat einen 3.3-V-Regler drauf: an 3V3 kämen rechnerisch nur rund 2.3 V bei der Karte an, eine Karte braucht mindestens 2.7 V (nicht gemessen). Für Gen 2 ein Breakout ohne Regler oder den Regler überbrücken.',
-    'Gen 1 bleibt laut PV stehen. Dann braucht Gen 2 einen zweiten Satz (XIAO, Mikrofon, SD, 25.70). Sonst Gen 1 dokumentieren und umbauen.',
+    'Gen 1 bleibt laut PV stehen. Dann braucht Gen 2 einen zweiten Satz (ESP32, Mikrofon, SD). Sonst Gen 1 dokumentieren und umbauen.',
     'Akku richtig herum löten: Minus liegt näher am USB. Nur LiPo mit Schutzschaltung.',
     'Die Länge hängt am SD-Modul mit seinen 50 mm. Ein kürzeres Breakout würde das Gehäuse direkt kürzer machen.',
     'Knopfabstand 18 mm ist ein Startwert. Der Bedientest entscheidet.'
   ],
   final:[
     'USB bremst die Dauerspur: 920 MB bei 0.5 bis 1 MB/s dauern 15 bis 30 Minuten, Ziel sind 5. Das Tempo ist noch nicht gemessen. Der Hybrid (ca. 40 MB) oder ein Kartenschlitz lösen das.',
-    'BAT-Pads liegen unter dem XIAO. Dafür braucht es zwei Löcher in der Platine und einen eigenen Footprint.',
+    'BAT-Pads liegen unter dem ESP32. Dafür braucht es zwei Löcher in der Platine und einen eigenen Footprint.',
     'Laden geht mit 50 bis 100 mA, also 6 bis 12 Stunden.',
     'Akku und Höhe hängen vom gemessenen Strom ab. Alle Masse sind Entwurf.'
   ]
@@ -381,7 +381,7 @@ const STEPS=[
   'Layout 61 × 22 mm, 2 Lagen, 1 mm dick',
   'DRC, 3D-Modell gegen Gehäuse, Ausdruck 1:1 mit echten Teilen',
   'Gerber zu JLCPCB, 5 Stück, bis 1.12. bestellen',
-  'Löten: SD-Sockel, Taster, Mikrofon, XIAO zuletzt'
+  'Löten: SD-Sockel, Taster, Mikrofon, ESP32 zuletzt'
 ];
 const FLOW=[['Mikrofon','I2S, 32 KB/s'],['Kern 0','zählt Samples'],['Ringpuffer','1 MB, ca. 32 s'],['Kern 1','schreibt Blöcke'],['SD-Karte','115 MB/h'],['Mac','ffmpeg, Tonabgleich'],['Whisper','Notiz wird Text'],['Resolve','Marker in der Timeline']];
 const BLOCK={
@@ -453,7 +453,7 @@ PADS.push({n:'n3v3',x:38,z:-8.2,l:'t',w:1.2,d:2},{n:'ngnd',x:40,z:-8.2,l:'t',w:1
 PADS.push({n:'nbat',x:PX(3),z:4.5,l:'tb',w:2,d:1.4,round:1},{n:'ngnd',x:PX(2),z:4.5,l:'tb',w:2,d:1.4,round:1});
 PADS.push({n:'nbat',x:46,z:-5,l:'b',w:2.4,d:1.8},{n:'ngnd',x:50,z:-5,l:'b',w:2.4,d:1.8});
 const COMPS=[
-  {id:'xiao',l:'t',x:1,z:-8.9,w:21,d:17.8,ref:'U1 XIAO'},
+  {id:'xiao',l:'t',x:1,z:-8.9,w:21,d:17.8,ref:'U1 ESP32'},
   {id:'mic',l:'t',x:51.2,z:-7.6,w:9.2,d:15.2,ref:'U2',tx:57},
   {id:'k1',l:'t',x:25.75,z:-3.25,w:6.5,d:6.5,ref:'SW1 ○'},
   {id:'k2',l:'t',x:41.75,z:-3.25,w:6.5,d:6.5,ref:'SW2 △'},
@@ -1152,7 +1152,7 @@ function renderSchema(){
     B.push(s+'</g>');
   };
   const y=i=>180+40*i;
-  blk('xiao',360,150,240,300,'XIAO ESP32-S3','2 Kerne, 8 MB RAM',0,298,
+  blk('xiao',360,150,240,300,'ESP32-S3','2 Kerne, 8 MB RAM',0,298,
     ['D0','D1','D2','D3','D4','D5','D6'].map((t,i)=>[t,y(i)]),
     ['5V','GND','3V3','D10','D9','D8','D7'].map((t,i)=>[t,y(i)]));
   blk('k1',150,164,100,32,bat?'Knopf ○':'Knopf 1');
@@ -1221,7 +1221,7 @@ function renderPlan(){
   const led=(id,x,y,ref,val)=>sym(id,x-24,y-22,48,62,P('M'+(x+8)+' '+(y-8)+'L'+(x-8)+' '+y+'L'+(x+8)+' '+(y+8)+'ZM'+(x-8)+' '+(y-8)+'v16M'+(x+8)+' '+y+'h14M'+(x-8)+' '+y+'h-14M'+(x+3)+' '+(y-11)+'l-6-7l.5 4.5m-.5-4.5l4.2 1.7M'+(x+9)+' '+(y-11)+'l-6-7l.5 4.5m-.5-4.5l4.2 1.7')+T(x,y+23,ref,'','middle')+T(x,y+38,val,'','middle'));
   const L=i=>240+50*i;
 
-  // links vom XIAO: Knöpfe, LED, Mikrofon
+  // links vom ESP32: Knöpfe, LED, Mikrofon
   wire('nk1','M420 '+L(0)+'H326'); wire('nk2','M420 '+L(1)+'H326');
   wire('ngnd','M274 '+L(0)+'H220V312'); wire('ngnd','M274 '+L(1)+'H220',[220,L(1)]); gnd(220,312);
   knopf('k1',300,L(0),'SW1',bat?'Knopf ○':'Knopf 1'); knopf('k2',300,L(1),'SW2',bat?'Knopf △':'Knopf 2');
@@ -1235,7 +1235,7 @@ function renderPlan(){
   flag(70,L(3));
   wire('ngnd','M70 '+L(5)+'H50V562'); wire('nlr','M70 '+L(6)+'H50',[50,L(6)]); gnd(50,562);
 
-  // rechts vom XIAO: 3V3, SD
+  // rechts vom ESP32: 3V3, SD
   wire('n3v3','M640 '+L(2)+'H680'); flag(680,L(2));
   wire('ngnd','M640 '+L(1)+'H800',[730,L(1)]); wire('ngnd','M730 '+L(1)+'V312'); gnd(730,312);
   wire('nmosi','M640 '+L(3)+'H800'); wire('nmiso','M640 '+L(4)+'H800'); wire('nsck','M640 '+L(5)+'H800'); wire('ncs','M640 '+L(6)+'H800');
@@ -1258,7 +1258,7 @@ function renderPlan(){
     sym('usb',490,74,240,56,R(490,90,80,40,'bd')+T(530,115,'USB-C','p','middle')+T(490,82,'J2')+T(582,115,'Mac oder Powerbank'));
     W.push(T(720,L(0)-8,'+5V','','middle'));
   }
-  ic('xiao',450,200,160,372,'U1','XIAO ESP32-S3',
+  ic('xiao',450,200,160,372,'U1','ESP32-S3 (Seeed XIAO)',
     ['D0','D1','D2','D3','D4','D5','D6'].map((t,i)=>[t,L(i),String(i+1)]),
     ['5V','GND','3V3','D10','D9','D8','D7'].map((t,i)=>[t,L(i),String(14-i)]),top);
 

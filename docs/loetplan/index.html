@@ -131,8 +131,8 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
   </header>
 
   <div class="warn">
-    <p><b>5V am XIAO bleibt frei.</b> Das SD-Modul hängt nach dem Überbrücken nur noch an 3V3.</p>
-    <p><b>XIAO 2 steckt.</b> Präzisions-Leiste oben auf dem XIAO, die 2-mm-Stifte stecken in der Leiste auf der Hauptplatte. XIAO 1 wird für Gen 2 nicht gebraucht.</p>
+    <p><b>5V am ESP32 bleibt frei.</b> Das SD-Modul hängt nach dem Überbrücken nur noch an 3V3.</p>
+    <p><b>ESP32 Nr. 2 steckt.</b> Präzisions-Leiste oben auf dem ESP32, die 2-mm-Stifte stecken in der Leiste auf der Hauptplatte. ESP32 Nr. 1 wird für Gen 2 nicht gebraucht.</p>
     <p><b>Unten ist gespiegelt.</b> Beim Löten auf der Unterseite die Ansicht auf „Unten“ stellen.</p>
   </div>
 
@@ -146,7 +146,7 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
       </div>
     </div>
     <div class="fig"><svg id="svgAll" role="img" aria-label="Hauptplatte und Deckelleiste mit den vier Kabeln dazwischen"></svg></div>
-    <p class="cap">Wie aufgeklappt: Hauptplatte oben, Deckelleiste darunter. Gebaut ist die Leiste gestapelt, ca. 15 mm über XIAO und SD-Modul (gestrichelt in Abschnitt 3). Jede Linie ist ein Kabel. Das Mikrofon steckt oben rechts auf der Hauptplatte, um 90° gedreht, seine Drähte laufen unten auf der Hauptplatte. Antippen einer Zeile oder Linie zeigt nur dieses Kabel.</p>
+    <p class="cap">Wie aufgeklappt: Hauptplatte oben, Deckelleiste darunter. Gebaut ist die Leiste gestapelt, ca. 15 mm über ESP32 und SD-Modul (gestrichelt in Abschnitt 3). Jede Linie ist ein Kabel. Das Mikrofon steckt oben rechts auf der Hauptplatte, um 90° gedreht, seine Drähte laufen unten auf der Hauptplatte. Antippen einer Zeile oder Linie zeigt nur dieses Kabel.</p>
     <div class="tbl"><table data-board="lid">
       <thead><tr><th>Kabel</th><th>Hauptplatte</th><th>Ziel</th><th>an</th></tr></thead>
       <tbody id="tbLid"></tbody>
@@ -177,7 +177,7 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
     <ol class="steps" data-key="trim">
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Links und rechts den Goldrand absägen</b>, je eine Lochreihe neben A und neben E′. Die Platte wird 81 statt 90 mm lang, das Gehäuse 9 mm kürzer. Links steht danach der USB-C-Stecker ca. 1.5 mm über den Rand, so erreicht ihn das Kabel durch die Gehäusewand.</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Oben und unten lassen.</b> Bringt nichts: Der Akku ist 34 mm breit und gibt die Gehäusebreite vor. Oben stecken in Reihe A die Stifte und das Mikrofon reicht fast bis an den Rand.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Sägen, nicht brechen.</b> Es ist alles gelötet, Brechen biegt die Platte und reisst Lötstellen. XIAO und Mikrofon vorher abziehen, Platte zwischen Karton in den Schraubstock, Laub- oder Metallsäge langsam. Staub feucht abwischen.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Sägen, nicht brechen.</b> Es ist alles gelötet, Brechen biegt die Platte und reisst Lötstellen. ESP32 und Mikrofon vorher abziehen, Platte zwischen Karton in den Schraubstock, Laub- oder Metallsäge langsam. Staub feucht abwischen.</div></li>
     </ol>
   </section>
 
@@ -197,22 +197,22 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
         <span><i style="background:var(--io)"></i>Knöpfe, LED</span>
       </div>
     </div>
-    <div class="fig"><svg id="svgMain" role="img" aria-label="Hauptplatte mit XIAO und SD-Modul"></svg></div>
+    <div class="fig"><svg id="svgMain" role="img" aria-label="Hauptplatte mit ESP32 und SD-Modul"></svg></div>
     <p class="cap">Spalte = Buchstabe oben auf der Platte, nach dem Z mit ′ (A′ bis E′). Reihe = gezählt von oben, 1 ist die erste Lochreihe (aufgedruckt A). Antippen einer Zeile unten zeigt den Draht.</p>
     <ol class="steps" data-key="main">
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>SD-Modul vorbereiten:</b> Regler überbrücken, dann an Gen 1 mit 3V3 statt 5V testen (Test-Suite, Karte muss antworten).
         <details><summary>Regler überbrücken</summary>
           <p>Der Regler ist das dreibeinige Teil mit der grossen Lasche, Aufdruck 1117. Mit dem Durchgangsprüfer suchen, welches äussere Bein am Pin VCC hängt. Dieses Bein mit einem Stück Draht oder Zinn mit der grossen Lasche verbinden.</p>
-          <p>Danach Klebeband „nur 3V3“ aufs Modul. An 5V bekäme die Karte 5 V, und MISO käme mit 5 V zurück ans XIAO.</p>
+          <p>Danach Klebeband „nur 3V3“ aufs Modul. An 5V bekäme die Karte 5 V, und MISO käme mit 5 V zurück an den ESP32.</p>
         </details></div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>XIAO 2 steckbar</b> (erledigt 26.11.): Präzisions-Leiste oben auf XIAO 2 gelötet, ihre Stifte schauen unten ca. 2 mm raus. Diese stecken in einer zweiten Präzisions-Leiste auf der Hauptplatte, <b>Spalte A bis G</b>, Reihe 3 und 9 (so gebaut, laut Fotos 30.11.; der Plan hatte B bis H, gezeichnet ist jetzt A bis G).
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>ESP32 Nr. 2 steckbar</b> (erledigt 26.11.): Präzisions-Leiste oben auf ESP32 Nr. 2 gelötet, ihre Stifte schauen unten ca. 2 mm raus. Diese stecken in einer zweiten Präzisions-Leiste auf der Hauptplatte, <b>Spalte A bis G</b>, Reihe 3 und 9 (so gebaut, laut Fotos 30.11.; der Plan hatte B bis H, gezeichnet ist jetzt A bis G).
         <details><summary>Akku-Drähte nicht vergessen</summary>
-          <p>Der Akku kommt später an BAT+ und BAT− unten am XIAO. Steckt das XIAO, kommt man an die Pads nicht mehr hin: XIAO abziehen, zwei Drähte (rot, schwarz, ca. 10 cm) anlöten, seitlich herausführen. Minus liegt laut Seeed näher am USB-C.</p>
+          <p>Der Akku kommt später an BAT+ und BAT− unten am ESP32. Steckt der ESP32, kommt man an die Pads nicht mehr hin: ESP32 abziehen, zwei Drähte (rot, schwarz, ca. 10 cm) anlöten, seitlich herausführen. Minus liegt laut Seeed näher am USB-C.</p>
         </details></div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Lage prüfen:</b> USB-C zeigt nach links über den Rand, die kleine runde Antennenbuchse liegt unten rechts. Genau wie auf dem Steckbrett von Gen 1.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>SD-Modul</b> (erledigt 30.11.): Isolierband unter das Modul kleben, die Platte hat oben auch Kupfer. Alle 6 Winkelstifte zusammen nach unten biegen, so dass sie in Reihe 4 bis 9 gehen, GND oben. Bei euch sitzen sie laut Foto in <b>Spalte H</b>, direkt neben der XIAO-Leiste. Es gilt euer Loch. Modul liegt flach, Kartenschlitz nach rechts. Löten.
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>SD-Modul</b> (erledigt 30.11.): Isolierband unter das Modul kleben, die Platte hat oben auch Kupfer. Alle 6 Winkelstifte zusammen nach unten biegen, so dass sie in Reihe 4 bis 9 gehen, GND oben. Bei euch sitzen sie laut Foto in <b>Spalte H</b>, direkt neben der ESP32-Leiste. Es gilt euer Loch. Modul liegt flach, Kartenschlitz nach rechts. Löten.
         <details><summary>Biegen</summary>
-          <p>Modul hinlegen, die Stifte zeigen waagrecht Richtung XIAO. Mit der Flachzange alle sechs auf einmal möglichst nah am schwarzen Plastik nach unten biegen. Reichen sie nicht ganz durch: Die Platte ist beidseitig, dann oben auf dem Pad löten.</p>
+          <p>Modul hinlegen, die Stifte zeigen waagrecht Richtung ESP32. Mit der Flachzange alle sechs auf einmal möglichst nah am schwarzen Plastik nach unten biegen. Reichen sie nicht ganz durch: Die Platte ist beidseitig, dann oben auf dem Pad löten.</p>
           <p>Das hintere Ende mit einem Tropfen Heisskleber fixieren, damit beim Karte-Rausdrücken nichts an den Stiften zieht.</p>
         </details></div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Mikrofon, oben rechts, um 90° gedreht</b>: zwei 3er-Buchsen <b>senkrecht</b>, eine in Spalte <b>A′</b>, eine in Spalte <b>D′</b>, jeweils Reihe 2 bis 4 (aufgedruckt B bis D). So habt ihr es blau angezeichnet, eine Spalte weiter innen und eine Reihe tiefer als mein Plan. Die SD-Karte gleitet darunter heraus.
@@ -221,13 +221,13 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
           <p><b>Knapp bei der Karte:</b> Die Karte liegt laut Foto ab knapp vor Reihe E. Die Buchse in Reihe D reicht bis auf ca. 0.5 mm an sie heran. Darum zuerst testen: beide Buchsen auf die Mikrofon-Stifte stecken, so an die Platte halten und die SD-Karte ganz herausziehen. Geht sie leicht durch, Mikrofon eingesteckt lassen und die Buchsen löten, dann stehen sie gerade. Streift sie, eine Reihe höher (A bis C): Das Mikrofon steht dann ca. 2 mm über den oberen Rand, das macht nichts.</p>
           <p>Abtrennen: mit dem Seitenschneider mitten durch den 4. Platz schneiden, der geht dabei verloren.</p>
         </details></div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Unterseite, 6 Drähte</b> vom SD-Modul zum XIAO (erledigt 30.11.) und <b>5 Drähte plus eine Brücke</b> vom Mikrofon, siehe Liste. Die Mikro-Drähte liegen schon vorbereitet. GND und 3V3 fürs Mikrofon holt ihr direkt beim XIAO: B/2 und C/2, unten an B/3 (GND) und C/3 (3V3) gebrückt. Das ist kürzer als über das SD-Modul, gut so. Die Brücke ist blanker Draht in Reihe 2 von A′ nach D′ (L/R an GND). Isolierter Draht aus der Box, Enden 3 mm abisoliert, direkt an die Stifte.
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Unterseite, 6 Drähte</b> vom SD-Modul zum ESP32 (erledigt 30.11.) und <b>5 Drähte plus eine Brücke</b> vom Mikrofon, siehe Liste. Die Mikro-Drähte liegen schon vorbereitet. GND und 3V3 fürs Mikrofon holt ihr direkt beim ESP32: B/2 und C/2, unten an B/3 (GND) und C/3 (3V3) gebrückt. Das ist kürzer als über das SD-Modul, gut so. Die Brücke ist blanker Draht in Reihe 2 von A′ nach D′ (L/R an GND). Isolierter Draht aus der Box, Enden 3 mm abisoliert, direkt an die Stifte.
         <details><summary>So kommt ein Draht an einen Stift</summary>
           <p>Das Lochraster hat keine Leiterbahnen. Jedes Loch ist ein eigenes Lötauge, oben und unten durchverbunden, aber mit keinem Nachbarloch. Jede Verbindung machst du selbst, mit Draht oder Zinn. Test: Durchgangsprüfer an zwei Nachbarlöcher, darf nicht piepen.</p>
           <p>1. Stift im Loch verlöten, der Stummel ragt unten 2 bis 3 mm raus. 2. Drahtende abisolieren und verzinnen (kurz Zinn drauf, dann ist es steif). 3. Draht seitlich an den Stummel legen, nicht wickeln. 4. Lötspitze so ansetzen, dass sie Stift und Draht gleichzeitig berührt, Zinn an die Stelle führen, nicht auf die Spitze. 2 bis 3 Sekunden, dann Spitze weg und den Draht still halten, bis das Zinn fest ist.</p>
           <p>Hält er nicht: Draht ins Nachbarloch stecken, dort verlöten und die zwei Lötaugen mit Zinn verbinden. Danach immer leicht am Draht ziehen.</p>
         </details></div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Drähte zur Leiste</b> (erledigt 30.11.): D0, D1, D4 in Reihe 11 (Spalte A, B, E), unten zwei Löcher weiter zum XIAO-Pin gebrückt. GND laut Plan in Reihe 1 (Spalte B), bei euch läuft dafür oben ein brauner Draht, das zeigt der Durchgangstest. Gebaut ist die Leiste gestapelt, ca. 15 mm über XIAO und SD-Modul, die Drähte sind kurz. Wohin jedes geht: Abschnitt 1.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Drähte zur Leiste</b> (erledigt 30.11.): D0, D1, D4 in Reihe 11 (Spalte A, B, E), unten zwei Löcher weiter zum ESP32-Pin gebrückt. GND laut Plan in Reihe 1 (Spalte B), bei euch läuft dafür oben ein brauner Draht, das zeigt der Durchgangstest. Gebaut ist die Leiste gestapelt, ca. 15 mm über ESP32 und SD-Modul, die Drähte sind kurz. Wohin jedes geht: Abschnitt 1.</div></li>
     </ol>
     <div class="tbl"><table data-board="main">
       <thead><tr><th>Signal</th><th>von</th><th>nach</th><th>Seite</th></tr></thead>
@@ -257,7 +257,7 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
           <p>Ein 6-mm-Taster hat vier Beine, je zwei sind innen verbunden. Die zwei Beine übers Kreuz gehören sicher nicht zusammen: Signal oben links (3/L), Masse unten rechts (5/I). Beim zweiten Taster gleich: 10/L und 12/I.</p>
         </details></div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Kabel</b> unten anlöten: D0 an 3/L, D1 an 10/L, D4 an 4/H, GND an 5/I. Danach Heisskleber über die Stellen.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Leiste abstützen</b> (neu, 30.11. abends): Sie hängt nur an den Drähten. Beim Drücken federt sie nach unten, ihre Lötstellen können das Blech auf dem XIAO oder Bauteile auf dem SD-Modul berühren, das wäre ein Kurzschluss. Zwei Klötze, ca. 12 mm hoch, aus etwas Isolierendem (Moosgummi, Holz, Plastik) zwischen SD-Modul und Leiste, mit Heisskleber. Dorthin, wo unten an der Leiste keine Lötstelle ist, zum Beispiel zwischen Taster 1 und LED und zwischen LED und Taster 2.
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Leiste abstützen</b> (neu, 30.11. abends): Sie hängt nur an den Drähten. Beim Drücken federt sie nach unten, ihre Lötstellen können das Blech auf dem ESP32 oder Bauteile auf dem SD-Modul berühren, das wäre ein Kurzschluss. Zwei Klötze, ca. 12 mm hoch, aus etwas Isolierendem (Moosgummi, Holz, Plastik) zwischen SD-Modul und Leiste, mit Heisskleber. Dorthin, wo unten an der Leiste keine Lötstelle ist, zum Beispiel zwischen Taster 1 und LED und zwischen LED und Taster 2.
         <details><summary>Im Gehäuse</summary>
           <p>Im Acryl-Gehäuse übernehmen das zwei Säulen aus je 4 Scheiben Ø 4 mm vom Laserblatt. Der Deckel liegt oben auf der Leiste, die Tasterkörper stehen durch zwei Vierecklöcher.</p>
         </details></div></li>
@@ -272,14 +272,14 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
   <section id="pruefen">
     <h2><span class="n">5</span>Prüfen, bevor Strom drauf kommt</h2>
     <ol class="steps" data-key="check2">
-      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>XIAO aus dem Sockel ziehen</b>, Multimeter auf Durchgang. Gemessen wird in den Löchern der Sockelleiste.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>ESP32 aus dem Sockel ziehen</b>, Multimeter auf Durchgang. Gemessen wird in den Löchern der Sockelleiste.</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Strom-Ecke beim USB-Ende:</b> 5V (A/3), GND (B/3) und 3V3 (C/3). 5V gegen GND, 3V3 gegen GND und 5V gegen 3V3: alle drei dürfen <b>nicht</b> piepen. Unten liegt dort viel Zinn ineinander. Piept es, zuerst diese Stelle mit Entlötlitze aufräumen.</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Nachbarn:</b> D0 (A/9) gegen D1 (B/9), die Brücken liegen direkt nebeneinander. D6 (G/9) gegen SD CS (H/9), die Löcher liegen nebeneinander. Beides darf nicht piepen.</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Jede Zeile der Listen durchpiepsen</b>, Sockelloch gegen Ziel. Muss piepen.</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>Taster:</b> D0 (A/9) gegen GND (B/3) piept nur, solange Taster 1 gedrückt ist. D1 (B/9) genauso mit Taster 2. Piept es auch ohne Drücken, sitzt der Draht am falschen Taster-Bein.</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t"><b>LED:</b> Diodentest (▷|), rot an D4 (E/9), schwarz an GND (B/3). Die LED glimmt schwach. Glimmt sie nur mit vertauschten Spitzen, ist sie verkehrt herum, dann gilt Abschnitt 4, LED prüfen.</div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t">Leiste drücken, während das Multimeter auf GND gegen D4 und GND gegen 3V3 hängt: darf nicht piepen. Sonst berührt die Leiste beim Drücken etwas, Klötze drunter (Abschnitt 4).</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t">XIAO einstecken, USB-C an den Mac, Test-Suite: Karte, Mikrofon, beide Knöpfe, LED.</div></li>
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">ESP32 einstecken, USB-C an den Mac, Test-Suite: Karte, Mikrofon, beide Knöpfe, LED.</div></li>
     </ol>
   </section>
 
@@ -288,10 +288,10 @@ svg.focus .w.hl{stroke-width:.9;stroke-dasharray:none}
     <h2><span class="n">6</span>Später: Akku, Schalter, Gehäuse</h2>
     <ol class="steps" data-key="later">
       <li><input type="checkbox" aria-label="erledigt"><div class="t">Strom messen. Der bestellte Akku hat 1000 mAh, bei unter ca. 105 mA reicht er für 8 Stunden.</div></li>
-      <li><input type="checkbox" aria-label="erledigt"><div class="t">Akku und Schalter kommen an BAT+ und BAT− unten am XIAO, nicht an 5V. Zuerst muss das LCSC-Paket da sein (Schalter), dann der Akku. Vorher mit dem Multimeter prüfen, welches Akkukabel Plus ist.
+      <li><input type="checkbox" aria-label="erledigt"><div class="t">Akku und Schalter kommen an BAT+ und BAT− unten am ESP32, nicht an 5V. Zuerst muss das LCSC-Paket da sein (Schalter), dann der Akku. Vorher mit dem Multimeter prüfen, welches Akkukabel Plus ist.
         <details><summary>Vorübergehend über die zwei Steckstifte oben links</summary>
-          <p><b>9-V-Batterie über das Steckbrett-Netzteil</b> (wie bei Gen 1), Jumper auf 3.3 V, an 3V3 und GND: geht. Vorher am Stecker messen, dass 3.3 V herauskommen und nicht 5 V. 5 V an 3V3 zerstört das XIAO. Nie gleichzeitig mit dem USB-Kabel. Der Schalter am Netzteil ist das Ein und Aus.</p>
-          <p><b>Den LiPo nicht an diese Stifte</b>, solange sie an 3V3 oder 5V hängen. Ein voller LiPo hat 4.2 V, das XIAO verträgt an 3V3 höchstens 3.6 V. An 5V hängt USB direkt, ein eingestecktes Kabel gibt dem Akku ungeregelt 5 V. Der LiPo kommt an BAT+ und BAT− unten am XIAO, dann lädt es ihn auch. Über das Steckbrett-Netzteil geht er nicht: Das braucht über 6.5 V am Eingang.</p>
+          <p><b>9-V-Batterie über das Steckbrett-Netzteil</b> (wie bei Gen 1), Jumper auf 3.3 V, an 3V3 und GND: geht. Vorher am Stecker messen, dass 3.3 V herauskommen und nicht 5 V. 5 V an 3V3 zerstört den ESP32. Nie gleichzeitig mit dem USB-Kabel. Der Schalter am Netzteil ist das Ein und Aus.</p>
+          <p><b>Den LiPo nicht an diese Stifte</b>, solange sie an 3V3 oder 5V hängen. Ein voller LiPo hat 4.2 V, der ESP32 verträgt an 3V3 höchstens 3.6 V. An 5V hängt USB direkt, ein eingestecktes Kabel gibt dem Akku ungeregelt 5 V. Der LiPo kommt an BAT+ und BAT− unten am ESP32, dann lädt es ihn auch. Über das Steckbrett-Netzteil geht er nicht: Das braucht über 6.5 V am Eingang.</p>
         </details></div></li>
       <li><input type="checkbox" aria-label="erledigt"><div class="t">Gehäuse aus Acryl: Entwurf mit Schnittdateien auf <a href="https://38philipp.github.io/take-marker/gehaeuse/" target="_blank" rel="noopener">der Projektseite</a>. Vor dem Lasern die Höhen messen, die dort stehen.</div></li>
     </ol>
@@ -313,20 +313,20 @@ const XIAO_TOP=['5V','GND','3V3','D10','D9','D8','D7'];   // Reihe 3, Spalte A..
 const XIAO_BOT=['D0','D1','D2','D3','D4','D5','D6'];      // Reihe 9, Spalte A..G (gebaut)
 const SD_PINS=['GND','VCC','MISO','MOSI','SCK','CS'];     // Spalte H (Foto), Reihe 4..9
 const MW=[
- {id:'m1',net:'gnd',a:[8,4],b:[2,3],sig:'GND',from:'SD GND',to:'XIAO GND'},
- {id:'m2',net:'pwr',a:[8,5],b:[3,3],sig:'3V3',from:'SD VCC',to:'XIAO 3V3'},
- {id:'m3',net:'spi',a:[8,6],b:[5,3],sig:'MISO',from:'SD MISO',to:'XIAO D9'},
- {id:'m4',net:'spi',a:[8,7],b:[4,3],sig:'MOSI',from:'SD MOSI',to:'XIAO D10'},
- {id:'m5',net:'spi',a:[8,8],b:[6,3],sig:'SCK',from:'SD SCK',to:'XIAO D8'},
- {id:'m6',net:'spi',a:[8,9],b:[7,3],sig:'CS',from:'SD CS',to:'XIAO D7'},
- {id:'m7',net:'gnd',a:[30,2],b:[2,2],sig:'GND',from:'Mikrofon GND',to:'XIAO GND über Brücke'},
- {id:'m8',net:'pwr',a:[30,3],b:[3,2],sig:'3V3',from:'Mikrofon VDD',to:'XIAO 3V3 über Brücke'},
- {id:'m9',net:'i2s',a:[30,4],b:[4,9],sig:'D3',from:'Mikrofon SD',to:'XIAO D3'},
- {id:'m10',net:'i2s',a:[27,3],b:[7,9],sig:'D6',from:'Mikrofon WS',to:'XIAO D6'},
- {id:'m11',net:'i2s',a:[27,4],b:[6,9],sig:'D5',from:'Mikrofon SCK',to:'XIAO D5'},
+ {id:'m1',net:'gnd',a:[8,4],b:[2,3],sig:'GND',from:'SD GND',to:'ESP32 GND'},
+ {id:'m2',net:'pwr',a:[8,5],b:[3,3],sig:'3V3',from:'SD VCC',to:'ESP32 3V3'},
+ {id:'m3',net:'spi',a:[8,6],b:[5,3],sig:'MISO',from:'SD MISO',to:'ESP32 D9'},
+ {id:'m4',net:'spi',a:[8,7],b:[4,3],sig:'MOSI',from:'SD MOSI',to:'ESP32 D10'},
+ {id:'m5',net:'spi',a:[8,8],b:[6,3],sig:'SCK',from:'SD SCK',to:'ESP32 D8'},
+ {id:'m6',net:'spi',a:[8,9],b:[7,3],sig:'CS',from:'SD CS',to:'ESP32 D7'},
+ {id:'m7',net:'gnd',a:[30,2],b:[2,2],sig:'GND',from:'Mikrofon GND',to:'ESP32 GND über Brücke'},
+ {id:'m8',net:'pwr',a:[30,3],b:[3,2],sig:'3V3',from:'Mikrofon VDD',to:'ESP32 3V3 über Brücke'},
+ {id:'m9',net:'i2s',a:[30,4],b:[4,9],sig:'D3',from:'Mikrofon SD',to:'ESP32 D3'},
+ {id:'m10',net:'i2s',a:[27,3],b:[7,9],sig:'D6',from:'Mikrofon WS',to:'ESP32 D6'},
+ {id:'m11',net:'i2s',a:[27,4],b:[6,9],sig:'D5',from:'Mikrofon SCK',to:'ESP32 D5'},
  {id:'m12',net:'gnd',a:[27,2],b:[30,2],sig:'GND',from:'Mikrofon L/R',to:'Mikrofon GND',bare:true},
 ];
-// Deckeldrähte: m = Loch Hauptplatte, x = XIAO-Pin (unten umbiegen), s = Punkt Leiste (Spalte, Reihe)
+// Deckeldrähte: m = Loch Hauptplatte, x = ESP32-Pin (unten umbiegen), s = Punkt Leiste (Spalte, Reihe)
 const LID=[
  {id:'k1',sig:'D0',net:'io',m:[1,11],x:[1,9],t:'s',s:[3,2],to:'Taster 1, Marke',lo:[0,-1.7,'middle']},
  {id:'k2',sig:'D1',net:'io',m:[2,11],x:[2,9],t:'s',s:[10,2],to:'Taster 2, Notiz',lo:[-1.4,0.45,'end']},
@@ -409,13 +409,13 @@ function drawMain(mirror){
   for(let r=1;r<=12;r++)g.append(d.text(mirror?W+2.4:-2.4,fy(r)+.45,String(r),{class:'axis'}));
   g.append(d.text(W/2,-7.2,mirror?'Unterseite, gespiegelt':'Oberseite',{class:'lbl mid dim',style:'stroke:none'}));
 
-  // XIAO, Stifte in Spalte A bis G
+  // ESP32, Stifte in Spalte A bis G
   const xc=fx(4), yc=fy(6);
   g.append(d.rect(xc-11.76,yc-3.6,7.2,7.2,{class:pc,rx:.6}));        // USB-C
   g.append(d.rect(xc-10.5,yc-8.9,21,17.8,{class:pc,rx:1.4}));
   g.append(d.circ(fx(7)-.6,fy(9)-3.6,.95,{class:pc}));                 // Antenne
   if(!mirror){g.append(d.text(xc-8.26,yc+.5,'USB-C',{class:'lbl onpart',style:'font-size:1.1px'}));}
-  g.append(d.text(xc+1.6,yc-.2,'XIAO 2',{class:'lbl big onpart'}));
+  g.append(d.text(xc+1.6,yc-.2,'ESP32 Nr. 2',{class:'lbl big onpart'}));
   g.append(d.text(xc+1.6,yc+2.2,'USB-C links',{class:'lbl onpart dim',style:'font-size:1.15px'}));
   XIAO_TOP.forEach((n,i)=>{const c=1+i;g.append(d.rect(fx(c)-.7,fy(3)-.7,1.4,1.4,{class:'pin'}));g.append(d.text(fx(c),fy(3)+2.3,n,{class:'lbl onpart',style:'font-size:1.1px'}));});
   XIAO_BOT.forEach((n,i)=>{const c=1+i;g.append(d.rect(fx(c)-.7,fy(9)-.7,1.4,1.4,{class:'pin'}));g.append(d.text(fx(c),fy(9)-1.4,n,{class:'lbl onpart',style:'font-size:1.1px'}));});
@@ -445,7 +445,7 @@ function drawMain(mirror){
   g.append(d.rect(16.0,11.8,36.9,17.78,{class:'ghost',style:'stroke-dasharray:1 .7;fill:none'}));
   g.append(d.text(mirror?1:W-1,H+2.6,'gestrichelt: Deckelleiste liegt darüber, ca. 15 mm hoch',{class:'lbl dim',style:'font-size:1.1px;stroke:none'},mirror?'start':'end'));
 
-  // Drähte SD → XIAO (Unterseite)
+  // Drähte SD → ESP32 (Unterseite)
   for(const w of MW){
     const ax=d.X(fx(w.a[0])),ay=fy(w.a[1]),bx=d.X(fx(w.b[0])),by=fy(w.b[1]);
     const dx=bx-ax;
@@ -537,7 +537,7 @@ function drawAll(){
   const xc=fx(4), yc=fy(6);
   g.append(d.rect(xc-11.76,yc-3.6,7.2,7.2,{class:'part',rx:.6}));
   g.append(d.rect(xc-10.5,yc-8.9,21,17.8,{class:'part',rx:1.4}));
-  g.append(d.text(xc+1.6,yc+.6,'XIAO 2',{class:'lbl big onpart'}));
+  g.append(d.text(xc+1.6,yc+.6,'ESP32 Nr. 2',{class:'lbl big onpart'}));
   const s0=fx(9.5),s1=s0+42.4,t0=fy(6.5)-12,t1=fy(6.5)+12;
   g.append(d.rect(s0,t0,s1-s0,t1-t0,{class:'part',rx:1}));
   g.append(d.text((s0+s1)/2,fy(6.5)+.7,'SD-Modul',{class:'lbl big onpart'}));
@@ -574,7 +574,7 @@ function sw(net){return `<span class="sw" style="background:var(--${net})"></spa
 function fill(){
   const tm=document.getElementById('tbMain');
   tm.innerHTML=MW.map(w=>`<tr data-conn="${w.id}"><td>${sw(w.net)}${w.sig}</td><td>${w.from} <span class="c">${mp(w.a)}</span></td><td>${w.to} <span class="c">${mp(w.b)}</span></td><td>unten${w.bare?', blank':''}</td></tr>`).join('')
-   + LID.map(k=>`<tr data-conn="${k.id}"><td>${sw(k.net)}${k.sig}</td><td>Draht zur Leiste <span class="c">${mp(k.m)}</span></td><td>XIAO ${k.sig==='GND'||k.sig==='3V3'?k.sig:k.sig} <span class="c">${mp(k.x)}</span></td><td>unten umbiegen</td></tr>`).join('');
+   + LID.map(k=>`<tr data-conn="${k.id}"><td>${sw(k.net)}${k.sig}</td><td>Draht zur Leiste <span class="c">${mp(k.m)}</span></td><td>ESP32 ${k.sig==='GND'||k.sig==='3V3'?k.sig:k.sig} <span class="c">${mp(k.x)}</span></td><td>unten umbiegen</td></tr>`).join('');
   document.getElementById('tbStrip').innerHTML=SW.map(w=>`<tr data-conn="${w.id}"><td>${sw(w.net)}${NETNAME[w.net]}</td><td>${w.from} <span class="c">${spS(w.a)}</span></td><td>${w.to}${w.led?'':` <span class="c">${spS(w.b)}</span>`}</td><td>unten</td></tr>`).join('');
   document.getElementById('tbLid').innerHTML=LID.map(k=>`<tr data-conn="${k.id}"><td>${sw(k.net)}${k.sig}</td><td><span class="c">${mp(k.m)}</span></td><td>Leiste <span class="c">${spS(k.s)}</span></td><td>${k.to}</td></tr>`).join('');
 }
