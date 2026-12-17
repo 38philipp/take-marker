@@ -325,7 +325,7 @@ function text(i) {
   if (d.sub && n === 'Mikrofon') return 'Die höchste Stelle der Elektronik. Abgezwickt wird das Gehäuse eine Lage (3 mm) niedriger: oben bei «Stiftenden» umschalten.';
   return ({'Akku 1000 mAh':`LiPo 503450, liegt unter der Platine im Akkufach (Lage 3 und 4). ${I().akku}`, 'Platine 61 × 22':'Platine v4. Liegt auf Lage 5, die Haltekante in Lage 7 drückt sie nach unten.',
     'Kartensockel':'microSD-Sockel unter der Platine. Die Karte steht etwa 2 mm über den Rand, Lage 5 hat dort eine Aussparung.',
-    'Stiftleiste':'Der ESP32 steht auf Stiftleisten, nicht flach auf der Platine.', 'ESP32':'Der Rechner mit USB-C, sitzt auf den Stiftleisten.',
+    'Stiftleiste':'Stiftleiste unter dem Mikrofon: Das Mikrofon ist damit direkt auf die Platine gelötet.', 'ESP32':'Der Rechner mit USB-C, flach auf die Platine gelötet (17.12.). Die Akku-Flächen unten sind von unten durch zwei Löcher verlötet.',
     'USB-C':I().usb, 'Taster':'Wird über einen Knopfstift aus Acryl-Scheiben durch den Deckel gedrückt.', 'Schalter':I().schalter,
     'Buchsenleiste':'Zwei Buchsenleisten tragen das Mikrofon.', 'Mikrofon':I().mic})[n] || '';
 }
@@ -378,7 +378,7 @@ function side() {
   const L = D.varianten.lassen, K = D.varianten.gekuerzt;
   $('#vari').innerHTML = `<button type="button" data-k="lassen" aria-pressed="${V === L}">lassen · ${L.H} mm</button><button type="button" data-k="gekuerzt" aria-pressed="${V === K}">abzwicken · ${K.H} mm</button>`;
   const est = D.mess.filter(m => !m.gemessen).map(m => m.key);
-  $('#est').innerHTML = est.map(massLi).join('') + `<li><span>Stiftenden am Mikrofon abzwicken</span><b>${K.H} mm</b><span class="tag est">entschieden 10.12.</span><small>Abgezwickt ${K.lagen} Lagen, mit Stiftenden wären es ${L.lagen} (${L.H} mm). Oben unter «Darstellung» umschaltbar.</small></li>`;
+  $('#est').innerHTML = est.map(massLi).join('') + `<li><span>Stiftenden am Mikrofon abzwicken</span><b>${L.H} mm</b><span class="tag est">nicht nötig, 17.12.</span><small>Mit Stiftenden ${L.lagen} Lagen, abgezwickt ${K.lagen} (${K.H} mm). Seit dem flachen ESP32 bleibt genug Luft unter dem Deckel. Oben unter «Darstellung» umschaltbar.</small></li>`;
   $('#ok').innerHTML = D.mess.filter(m => m.gemessen).map(m => massLi(m.key)).join('');
   const N = V.info, keys = [['USB-C', 'usb'], ['Schalter', 'schalter'], ['LED', 'led'], ['Mikrofon', 'mic'], ['Akku', 'akku'], ['Knöpfe', 'stoessel']];
   $('#notes').innerHTML = keys.filter(([, k]) => N[k]).map(([a, k]) => `<p><b>${a}:</b> ${esc(N[k])}</p>`).join('')
