@@ -81,7 +81,7 @@ def main():
     ganze_seite(PU / "code/testsuite/testsuite.html", SITE / "testsuite/index.html")
     ganze_seite(PU / "code/auswertung/auswertung.html", SITE / "auswertung/index.html")
     werkstatt_seite(PU / "loetplan-gen2.html", SITE / "loetplan/index.html")
-    shutil.copytree(PU / "gehaeuse", SITE / "gehaeuse", ignore=shutil.ignore_patterns("*.py", "__pycache__"))
+    shutil.copytree(PU / "gehaeuse", SITE / "gehaeuse", ignore=shutil.ignore_patterns("*.py", "__pycache__", "skizzen-knoepfe"))   # Skizzen: nur fürs private Repo
     ganze_seite(SITE / "gehaeuse/index.html", SITE / "gehaeuse/index.html")
     shutil.copy(ROOT / "start.html", SITE / "index.html")
     shutil.copy(PU / "platine/bilder/render-iso.png", SITE / "vorschau.png")
